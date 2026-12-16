@@ -1,0 +1,62 @@
+/** Controls hover feedback, disabled states, and layout for drop zone. */
+
+.ui-drop-zone {
+  --_drop-zone-accent: var(--drop-zone-border, var(--accent-color));
+  --_drop-zone-surface: var(--drop-zone-background, color-mix(in srgb, var(--_drop-zone-accent) 7%, var(--surface-primary)));
+}
+.ui-drop-zone .ui-file-picker__button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: var(--drop-zone-min-height, calc(4 * var(--ui-control-height)));
+  block-size: auto;
+  gap: var(--ui-control-padding-x);
+  padding: var(--drop-zone-padding, var(--panel-padding));
+  border: var(--border-width) dashed var(--drop-zone-border, var(--border-color));
+  border-radius: var(--corner-radius);
+  background: var(--_drop-zone-surface);
+  text-align: center;
+  line-height: var(--line-height-compact);
+}
+.ui-drop-zone .ui-file-picker__icon {
+  box-sizing: content-box;
+  padding: var(--ui-control-padding-x);
+  border-radius: var(--corner-radius);
+  background: var(--surface-primary);
+  color: var(--_drop-zone-accent);
+  box-shadow: var(--shadow-sm);
+}
+.ui-drop-zone .ui-file-picker__name,
+.ui-drop-zone .ui-file-picker__action,
+.ui-drop-zone__description {
+  color: var(--text-primary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ui-drop-zone .ui-file-picker__name { font-weight: var(--ui-control-font-weight); }
+.ui-drop-zone .ui-file-picker__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ui-drop-zone__description { color: var(--text-secondary); }
+.ui-drop-zone[data-compact] .ui-file-picker__button {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-block-size: var(--ui-control-height);
+  padding: calc(var(--ui-control-padding-x) / 2) var(--ui-control-padding-x);
+  text-align: start;
+}
+.ui-drop-zone[data-compact] .ui-file-picker__icon { padding: 0; background: none; box-shadow: none; }
+.ui-drop-zone[data-compact] .ui-file-picker__name { justify-self: start; }
+.ui-drop-zone[data-compact] .ui-drop-zone__description { grid-column: 2 / -1; justify-self: start; }
+.ui-drop-zone .ui-file-picker__button:hover:enabled {
+  background: var(--drop-zone-hover-background, color-mix(in srgb, var(--_drop-zone-accent) 13%, var(--_drop-zone-surface)));
+}
+.ui-drop-zone .ui-file-picker__button:active:enabled,
+.ui-drop-zone[data-drag-active] .ui-file-picker__button {
+  background: var(--drop-zone-active-background, color-mix(in srgb, var(--_drop-zone-accent) 22%, var(--_drop-zone-surface)));
+}
+.ui-drop-zone .ui-file-picker__button:disabled {
+  opacity: var(--disabled-opacity);
+}
+.ui-drop-zone .ui-file-picker__button[aria-invalid="true"] { border-color: var(--danger-color); }

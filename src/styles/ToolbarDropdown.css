@@ -1,0 +1,28 @@
+/** Controls selection feedback, overflow, and surface appearance for toolbar dropdown. */
+
+.app-toolbar-button.ui-toolbar-dropdown {
+  width: auto;
+  max-width: 100%;
+  --_arrow-inset: var(--toolbar-chevron-inset, calc(var(--card-gap) * 2 / 3));
+  gap: var(--toolbar-dropdown-gap, calc(var(--card-gap) * 2 / 3));
+  padding-inline: var(--toolbar-dropdown-padding, var(--panel-padding, var(--ui-control-padding-x))) var(--_arrow-inset);
+  border: var(--border-width) solid var(--ui-control-border);
+  font: inherit;
+}
+.app-toolbar-button.ui-toolbar-dropdown[data-chevronless] {
+  padding-inline: var(--toolbar-dropdown-padding, var(--panel-padding, var(--ui-control-padding-x)));
+}
+.app-toolbar-button.ui-toolbar-dropdown[data-hide-title='true'][data-chevronless],
+.ui-toolbar-dropdown[data-hide-title='true']:has(> .app-dropdown-chevron:only-child) {
+  padding-inline: 0;
+  width: var(--toolbar-button-width, var(--toolbar-item-height, var(--ui-control-height)));
+}
+.ui-toolbar-dropdown__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-toolbar-dropdown__status {
+  width: calc(var(--icon-size) / 3);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: var(--round-radius, 50%);
+  background: var(--text-disabled);
+}
+.ui-toolbar-dropdown[data-active='true']:enabled .ui-toolbar-dropdown__status { background: var(--success-color, var(--accent-color)); }

@@ -1,0 +1,18 @@
+/** Controls hover feedback, selection feedback, and overflow for tab actions. */
+
+.app-toolbar-toggle { display: inline-flex; align-items: center; justify-content: center; border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: var(--surface-secondary); color: var(--text-secondary); cursor: pointer; }
+.app-toolbar-toggle:hover { color: var(--text-primary); }
+.app-toolbar-toggle:is(.is-open, [aria-pressed='true']) {
+  background-color: var(--toggle-button-active-background, var(--ui-control-selected));
+  color: var(--toggle-button-selected-text, var(--text-primary));
+}
+.app-square-add-button {
+  width: var(--square-add-button-size, var(--control-size-small));
+  min-width: var(--square-add-button-size, var(--control-size-small));
+  height: var(--square-add-button-size, var(--control-size-small));
+  min-height: var(--square-add-button-size, var(--control-size-small));
+  padding: var(--square-add-button-padding, var(--space-2));
+  border: var(--square-add-button-border, 0);
+  background-color: var(--square-add-button-surface, transparent);
+}
+.app-add-icon { display: block; width: var(--square-add-button-icon-size, var(--icon-size-small)); height: var(--square-add-button-icon-size, var(--icon-size-small)); overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: var(--icon-stroke); }

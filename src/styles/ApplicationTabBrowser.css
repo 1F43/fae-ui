@@ -1,0 +1,99 @@
+/** Controls surface appearance, positioning, and spacing for application tab browser. */
+
+.application-tab-control[data-appearance='browser'] {
+  --_browser-tab-surface: var(--application-tab-browser-surface, var(--surface-secondary));
+  --_browser-tab-radius: min(var(--application-tab-browser-radius, var(--card-radius, var(--corner-radius))), calc(var(--application-tab-control-height) * .42));
+  --_browser-tab-edge: var(--application-tab-browser-border,
+    color-mix(in srgb, var(--application-tab-accent, var(--accent-color)) 36%, transparent));
+  --_browser-tab-stroke: var(--application-tab-browser-border-width, var(--indicator-width));
+  --_browser-tab-curve: min(calc(var(--_browser-tab-radius) * 1.45), calc(var(--application-tab-control-height) * .58));
+}
+
+.application-tab-control[data-appearance='browser'] > .application-tab-control__overflow {
+  background-color: var(--application-tab-browser-strip, var(--surface-primary));
+}
+.application-tab-control[data-appearance='browser']:is([data-placement='top'], [data-placement='bottom']) .application-tab-control__strip {
+  padding-inline: max(var(--_browser-tab-curve), var(--application-tab-strip-inset, calc(var(--panel-padding) / 2)));
+}
+.application-tab-control[data-appearance='browser'][data-layout='scroll'] .application-tab-control__overflow > .ui-horizontal-overflow-scroller__viewport {
+  scroll-padding-inline: var(--_browser-tab-curve);
+}
+.application-tab-control[data-appearance='browser'] .application-tab-control__tab {
+  border: var(--border-width) solid transparent;
+  border-radius: var(--corner-radius);
+}
+.application-tab-control[data-appearance='browser'] > .application-tab-control__panels,
+.application-tab-control[data-appearance='browser'] .application-tab-control__tab.is-selected {
+  background-color: var(--_browser-tab-surface);
+}
+.application-tab-control[data-appearance='browser'] .application-tab-control__tab.is-selected {
+  border-radius: var(--_browser-tab-radius);
+  border-color: var(--_browser-tab-edge);
+  background-image: none;
+}
+.application-tab-control[data-appearance='browser'] .application-tab-control__tab.is-selected:active {
+  color: var(--application-tab-accent, var(--accent-color));
+}
+
+.application-tab-control[data-appearance='browser']:is([data-placement='top'], [data-placement='bottom']):not(.application-tab-control--strip-only) .application-tab-control__tab.is-selected {
+  z-index: 2;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.application-tab-control__outline {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 1;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--_browser-tab-edge);
+  stroke-width: var(--_browser-tab-stroke);
+}
+.application-tab-control__outline-fill {
+  fill: var(--_browser-tab-surface);
+  stroke: none;
+}
+.application-tab-control__outline-baseline { display: none; }
+.application-tab-control[data-appearance='browser']:has(.is-selected[data-tab-dragging]) {
+  .application-tab-control__outline > :not(.application-tab-control__outline-baseline) { display: none; }
+  .application-tab-control__outline-baseline { display: inline; }
+  .application-tab-control__tab.is-selected[data-tab-dragging] {
+    z-index: 3;
+    background-color: var(--_browser-tab-surface);
+  }
+}
+
+.application-tab-control[data-appearance='browser']:is([data-placement='start'], [data-placement='end']):not(.application-tab-control--strip-only) > .application-tab-control__overflow::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--_browser-tab-stroke);
+  background: var(--_browser-tab-edge);
+  pointer-events: none;
+}
+.application-tab-control[data-appearance='browser'][data-placement='end']:not(.application-tab-control--strip-only) > .application-tab-control__overflow::after {
+  inset-inline: 0 auto;
+}
+.application-tab-control[data-appearance='browser'][data-placement='start']:not(.application-tab-control--strip-only) .application-tab-control__tab.is-selected {
+  z-index: 1;
+  border-inline-end-color: transparent;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.application-tab-control[data-appearance='browser'][data-placement='end']:not(.application-tab-control--strip-only) .application-tab-control__tab.is-selected {
+  z-index: 1;
+  border-inline-start-color: transparent;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.application-tab-control[data-appearance='browser'] .application-tab-control__strip[data-tab-rows] { row-gap: calc(var(--card-gap) / 2); }
+.application-tab-control[data-appearance='browser'][data-layout='stack'] .application-tab-control__row > .application-tab-control__tab { inline-size: 100%; }
+.application-tab-control[data-appearance='browser'] .application-tab-control__close { border-radius: var(--round-radius); }
+.application-tab-control[data-appearance='browser']:is([data-placement='start'], [data-placement='end']) .application-tab-control__close {
+  margin-inline-start: auto;
+}

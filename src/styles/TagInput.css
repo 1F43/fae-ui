@@ -1,0 +1,74 @@
+/** Controls keyboard focus, hover feedback, and disabled states for tag input. */
+
+.ui-tag-input {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-block-size: var(--tag-input-height, var(--ui-control-height-compact));
+  max-inline-size: 100%;
+  gap: var(--tag-input-gap, calc(var(--card-gap) / 2)) var(--tag-input-column-gap, var(--card-gap));
+  padding: var(--tag-input-gap, calc(var(--card-gap) / 2)) var(--ui-control-padding-x);
+  border: var(--border-width) solid var(--field-border, var(--border-color));
+  border-radius: var(--field-radius, var(--corner-radius));
+  background-color: var(--field-surface, var(--surface-primary));
+  color: var(--text-primary);
+  font: inherit;
+  cursor: text;
+}
+.ui-tag-input[data-fill] { inline-size: 100%; }
+.ui-tag-input:focus-within { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.ui-tag-input[data-invalid] { box-shadow: inset 0 calc(-1 * var(--indicator-width)) var(--field-invalid-indicator, var(--validation-color, var(--danger-color))); }
+.ui-tag-input[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
+
+.ui-tag-leading { color: var(--text-secondary); }
+.ui-tag-leading:not([hidden]), .ui-tag-leading > span, .ui-tag-chip button > span { display: inline-flex; }
+.ui-tag-leading svg, .ui-tag-chip svg { inline-size: var(--icon-size); block-size: var(--icon-size); }
+.ui-tag-editor {
+  flex: 1 1 var(--tag-editor-min-width);
+  inline-size: var(--tag-editor-min-width);
+  min-inline-size: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.ui-tag-editor::placeholder { color: var(--text-secondary); }
+.ui-tag-chip {
+  display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: var(--tag-input-gap, calc(var(--card-gap) / 2));
+  padding-inline: var(--card-gap);
+  border-radius: var(--ui-control-radius-small);
+  background: var(--tag-chip-surface, var(--selection-highlight-bg));
+  color: var(--tag-chip-color, var(--text-primary));
+  cursor: default;
+}
+.ui-tag-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-tag-chip:has(button:not([hidden])) { padding-inline-end: calc(var(--card-gap) / 2); }
+.ui-tag-chip button svg {
+  max-inline-size: var(--tag-remove-icon-size, var(--icon-size));
+  max-block-size: var(--tag-remove-icon-size, var(--icon-size));
+}
+.ui-tag-chip button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-control-radius-small);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.ui-tag-chip button[hidden] { display: none; }
+.ui-tag-chip button:hover:enabled { color: var(--text-primary); background: var(--interaction-hover-bg); }
+.ui-tag-chip button:active:enabled { background: var(--interaction-pressed-bg); }
+.ui-tag-chip button:focus-visible { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: calc(-1 * var(--focus-ring-offset)); }

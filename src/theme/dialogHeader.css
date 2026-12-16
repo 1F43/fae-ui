@@ -1,0 +1,93 @@
+/** Controls keyboard focus, hover feedback, and motion for dialog header. */
+
+.dialog-standard-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: var(--dialog-header-height) !important;
+  min-height: var(--dialog-header-height) !important;
+  max-height: var(--dialog-header-height) !important;
+  padding: 0 0 0 var(--space-10) !important;
+  box-sizing: border-box !important;
+  border-bottom: var(--border-width) solid var(--border-color) !important;
+  background: var(--surface-elevated) !important;
+  flex-shrink: 0 !important;
+}
+
+.dialog-standard-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--panel-padding);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dialog-standard-title-text {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--panel-padding);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dialog-standard-header-actions {
+  height: var(--dialog-header-height);
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dialog-close-button,
+.dialog-header-action-button {
+  --_header-action-size: var(--header-action-size, var(--dialog-header-height, var(--ui-control-height)));
+  width: var(--_header-action-size) !important;
+  min-width: var(--_header-action-size) !important;
+  height: var(--_header-action-size) !important;
+  min-height: var(--_header-action-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  border: none !important;
+  border-radius: var(--header-action-radius, var(--corner-radius));
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: var(--font-size) !important;
+  line-height: 1 !important;
+  cursor: var(--ui-cursor-pointer, pointer) !important;
+  transition: background-color var(--motion-fast) var(--motion-easing), color var(--motion-fast) var(--motion-easing);
+}
+
+:is(.dialog-close-button, .dialog-header-action-button) svg {
+  width: var(--header-action-icon-size, var(--icon-size));
+  height: var(--header-action-icon-size, var(--icon-size));
+  display: block;
+}
+
+.dialog-close-button:hover,
+.dialog-header-action-button:hover {
+  background: var(--interaction-hover-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.dialog-close-button:active,
+.dialog-header-action-button:active {
+  background: var(--interaction-pressed-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.dialog-close-button:focus-visible,
+.dialog-header-action-button:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--focus-ring) !important;
+  outline-offset: calc(-1 * var(--focus-ring-offset)) !important;
+}

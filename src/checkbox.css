@@ -1,0 +1,4 @@
+/** Loads base and checkbox styles used by this entry point. */
+
+@import './base.css';
+@import './styles/Checkbox.css';

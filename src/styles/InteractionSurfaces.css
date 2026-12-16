@@ -1,0 +1,134 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for interaction surfaces. */
+
+:is(
+  .ui-field-input, .email-input, .phone-input, .app-search-input,
+  .number-input-control, .ui-tag-input,
+  .app-combobox-trigger, .app-temporal-picker-trigger, .ui-file-picker__button,
+  .app-color-picker-trigger--custom,
+  .app-temporal-picker-viewport :where(button:not(.number-input-control__steps > button, .app-mode-toggle > button)),
+  .ui-tool-flyout > :where(button),
+  .ui-standard-button, .ui-token-list :where(button),
+  .panel-button, .accent-button, .app-toolbar-button, .app-toolbar-toggle,
+  .app-hamburger-button, .app-surface-button, .app-surface-icon-button,
+  .app-context-menu-item, .symbol-item, .ui-file-tree__row, :is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item),
+  .application-tab-control__tab, .app-tab-selector > :where(button), .app-mode-toggle > :where(button),
+  .ui-choice-toggle > :where(button), .app-filter-chips > :where(button), .ui-multi-toggle > :where(button),
+  :is(.ui-menu-bar, .ui-navigation-menu__bar) > :where(button),
+  .ui-navigation-menu__panel :where(a)
+) {
+  --_hover-tint: initial;
+  --_pressed-tint: initial;
+  --_open-tint: initial;
+  --ui-interaction-tint: transparent;
+  background-image: linear-gradient(var(--ui-interaction-tint), var(--ui-interaction-tint));
+
+  &:where(:hover, .is-active:not(.ui-tool-menu *)):where(:not(:disabled, [aria-disabled='true'], [data-disabled], :has(> input:disabled))) {
+    --ui-interaction-tint: var(--_hover-tint, var(--ui-control-hover, var(--interaction-hover-bg)));
+  }
+
+  &:where(
+    .app-combobox-trigger.is-open, .app-toolbar-toggle.is-open,
+    :is(.app-temporal-picker-trigger, .app-color-picker-trigger--custom, .ui-tool-flyout__arrow)[aria-expanded='true']
+  ):where(:not(:disabled)) {
+    --ui-interaction-tint: var(--_open-tint, var(--_pressed-tint, var(--ui-control-pressed, var(--interaction-pressed-bg))));
+  }
+
+  &:where(:active):where(:not(:disabled, [aria-disabled='true'], [data-disabled], :has(> input:disabled))) {
+    --ui-interaction-tint: var(--_pressed-tint, var(--ui-control-pressed, var(--interaction-pressed-bg)));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    --_state-time: var(--motion-fast);
+    &:where([aria-pressed], [aria-selected], .nav-item, .application-tab-control__tab) {
+      --_state-time: var(--motion-slide);
+    }
+    &:where(.app-toggle-button, .ui-tool-flyout__action, .ui-multi-toggle > button)[aria-pressed] {
+      --_state-time: var(--toggle-selection-duration, calc(var(--motion-slide) + var(--motion-enter) / 2));
+    }
+    --_surface-transition: --ui-interaction-tint var(--motion-fast) var(--motion-easing),
+      scale var(--motion-fast) var(--motion-easing), color var(--_state-time) var(--motion-easing),
+      box-shadow var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing),
+      background-color var(--_state-time) var(--motion-easing);
+    transition: var(--_surface-transition);
+  }
+}
+
+:is(.email-input, .phone-input, .ui-field-input, .ui-tag-input) {
+  --_hover-tint: var(--field-hover);
+  --_pressed-tint: var(--field-pressed);
+}
+
+.app-search-input {
+  --_hover-tint: var(--search-input-hover);
+  --_pressed-tint: var(--search-input-pressed);
+}
+
+.app-search-input:focus:not(:active) {
+  --ui-interaction-tint: var(--search-input-focus-fill, transparent);
+}
+
+.number-input-control {
+  --_hover-tint: var(--number-hover);
+  --_pressed-tint: var(--number-pressed);
+}
+
+.app-combobox-trigger {
+  --_hover-tint: var(--combobox-hover);
+  --_open-tint: var(--combobox-open-surface);
+  --_pressed-tint: var(--combobox-pressed);
+}
+
+:is(.app-temporal-picker-trigger, .app-temporal-picker-viewport :where(button)) {
+  --_hover-tint: var(--temporal-hover);
+  --_pressed-tint: var(--temporal-pressed);
+}
+
+.ui-file-picker__button {
+  --_hover-tint: var(--file-picker-hover, var(--editor-hover));
+  --_pressed-tint: var(--file-picker-pressed, var(--control-pressed));
+}
+
+.accent-button.colored-accent-button {
+  --_hover-tint: color-mix(in srgb, var(--ui-control-hover, var(--interaction-hover-bg)) 92%,
+    var(--colored-accent-highlight, var(--accent-color)));
+}
+
+:is(.app-toolbar-button, .app-toolbar-toggle, .app-surface-button:where(:not(.app-combobox-trigger))) {
+  --_hover-tint: var(--control-hover);
+  --_pressed-tint: var(--control-pressed);
+}
+
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item) {
+  --_hover-tint: var(--rail-hover);
+  --_pressed-tint: var(--rail-pressed);
+}
+
+:is(.app-context-menu-item, .symbol-item, .ui-menu-bar > :where(button),
+  .ui-navigation-menu__bar > :where(button), .ui-navigation-menu__panel :where(a)) {
+  --_hover-tint: var(--menu-hover, var(--_menu-hover));
+  --_pressed-tint: var(--menu-pressed);
+}
+
+:is(.app-context-menu-item, .symbol-item):focus-visible:enabled {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus, var(--focus-ring));
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+:is(.app-context-menu-item, .symbol-item):focus-visible:enabled:not(:active) {
+  --ui-interaction-tint: var(--_hover-tint, var(--ui-control-hover, var(--interaction-hover-bg)));
+}
+
+.application-tab-control__tab {
+  --_hover-tint: var(--application-tab-hover-background);
+  --_pressed-tint: var(--application-tab-pressed-background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-search-input {
+    transition: padding-inline-start var(--motion-enter) var(--motion-easing),
+      padding-inline-end var(--motion-enter) var(--motion-easing),
+      --ui-interaction-tint var(--motion-fast) var(--motion-easing),
+      background-color var(--motion-fast) var(--motion-easing),
+      box-shadow var(--motion-fast) var(--motion-easing);
+  }
+}

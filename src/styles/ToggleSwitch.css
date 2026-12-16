@@ -1,0 +1,20 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for toggle switch. */
+
+.toggle-switch { box-sizing: border-box; position: relative; width: var(--switch-track-width); height: var(--switch-track-height); flex: 0 0 auto; padding: 0; border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius, var(--ui-control-radius)); outline: 0; background: var(--surface-primary); box-shadow: var(--switch-shadow); cursor: pointer; }
+.toggle-switch[aria-pressed="true"] { background: var(--ui-control-selected); box-shadow: var(--switch-selected-shadow); }
+.toggle-switch:focus-visible { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.toggle-switch:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--hover-background); }
+.toggle-switch:hover:not(:disabled)[aria-pressed="true"] { background: var(--ui-control-selected-hover); }
+.toggle-switch:active:not(:disabled):not([aria-pressed="true"]) { background: var(--pressed-background); box-shadow: var(--switch-pressed-shadow); }
+.toggle-switch:disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }
+.toggle-switch-knob { position: absolute; top: var(--switch-inset); inset-inline-start: var(--switch-inset); width: calc(var(--switch-track-height) - 2 * (var(--switch-inset) + var(--border-width))); height: calc(var(--switch-track-height) - 2 * (var(--switch-inset) + var(--border-width))); border-radius: var(--button-radius, var(--ui-control-radius-small)); background: var(--text-secondary); box-shadow: var(--switch-thumb-shadow);  }
+.toggle-switch[aria-pressed="true"] .toggle-switch-knob { translate: calc((var(--switch-track-width) - var(--switch-track-height)) * var(--_switch-direction, 1)) 0; }
+.toggle-switch:dir(rtl) { --_switch-direction: -1; }
+.toggle-switch:hover:enabled .toggle-switch-knob { background-color: var(--text-primary); }
+.toggle-switch:active:enabled .toggle-switch-knob { background-color: var(--accent-color); }
+@media (prefers-reduced-motion: no-preference) {
+  .toggle-switch-knob {
+    transition: translate var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
+  }
+}
+.toggle-switch[aria-pressed=true]:active:enabled { background: var(--ui-control-selected-pressed); }

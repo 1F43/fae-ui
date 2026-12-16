@@ -1,0 +1,12 @@
+/** Controls overflow, layout, and surface appearance for menu layout. */
+
+.ui-flyout, .symbol-selector-dropdown { box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: var(--border-width) solid var(--popover-border, var(--border-color)); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--popover-surface, var(--surface-secondary)); color: var(--text-primary); box-shadow: var(--popover-shadow, var(--surface-elevation, var(--shadow-large))); }
+.app-context-menu .ui-menu-entries {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  overflow: auto;
+}
+.ui-menu-entries, .ui-navigation-menu__panel, .app-combobox-options {
+  row-gap: var(--popup-item-gap);
+}

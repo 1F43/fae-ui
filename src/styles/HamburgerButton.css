@@ -1,0 +1,5 @@
+/** Controls disabled states, surface appearance, and spacing for hamburger button. */
+
+.app-hamburger-button { width: var(--toolbar-button-width, var(--ui-control-height)); height: var(--toolbar-button-height, var(--ui-control-height)); box-sizing: border-box; display: inline-grid; place-items: center; border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: var(--surface-secondary); color: var(--text-primary); padding: 0; cursor: pointer; }
+.app-hamburger-button:disabled { color: var(--control-disabled, var(--text-disabled)); cursor: not-allowed; }
+.app-hamburger-button__icon { display: block; width: var(--ui-navigation-icon-size); height: var(--ui-navigation-icon-size); }

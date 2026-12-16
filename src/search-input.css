@@ -1,0 +1,5 @@
+/** Loads base, search input, and tooltip styles used by this entry point. */
+
+@import './base.css';
+@import './styles/SearchInput.css';
+@import './styles/Tooltip.css';

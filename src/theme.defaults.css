@@ -1,0 +1,11 @@
+/** Loads metrics, control defaults, and buttons styles used by this entry point. */
+
+@import './theme/metrics.css';
+@import './theme/controlDefaults.css';
+@import './theme/buttons.css';
+@import './theme/inputs.css';
+@import './theme/colors.css';
+@import './theme/dialogHeader.css';
+@import './theme/controlStates.css';
+@import './theme/menuDetails.css';
+@import './styles/HintMessage.css';

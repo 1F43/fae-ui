@@ -1,0 +1,18 @@
+/** Loads slim loader, spinner, and scroll area styles used by this entry point. */
+
+@import '../styles/SlimLoader.css';
+@import '../styles/Spinner.css';
+@import '../styles/ScrollArea.css';
+@import '@fae-suite/core/menu.css';
+@import '../styles/CopyableLabel.css';
+@import '../styles/ChoiceToggle.css';
+@import '../styles/TemporalPicker.css';
+@import '../styles/Tooltip.css';
+@import '../styles/ColorPicker.css';
+@import '../styles/FilePicker.css';
+@import '../styles/DropZone.css';
+@import '../styles/NumberInput.css';
+@import '../styles/HorizontalOverflowScroller.css';
+@import '../styles/ApplicationTabControl.css';
+@import '../theme.css';
+@import '../styles/ComboBox.virtual.css';

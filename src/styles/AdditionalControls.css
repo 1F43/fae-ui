@@ -1,0 +1,29 @@
+/** Controls keyboard focus, selection feedback, and disabled states for additional controls. */
+
+.ui-standard-button,
+.ui-token-list button {
+  font: inherit;
+  color: var(--text-primary);
+  background-color: var(--ui-control-surface);
+  border: var(--border-width) solid var(--ui-control-border);
+  border-radius: var(--ui-control-radius);
+  padding-inline: var(--ui-control-padding-x);
+  min-height: var(--ui-control-height);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.ui-standard-button:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+.ui-standard-button[aria-pressed='true'] {
+  background-color: var(--ui-control-selected);
+  color: var(--toggle-button-selected-text, var(--text-primary));
+}
+.ui-token-list {
+  display: flex;
+  gap: var(--card-gap);
+  flex-wrap: wrap;
+}
+.ui-token-list button { display: inline-flex; align-items: center; gap: var(--popup-padding); }
+.ui-token-list button:disabled { opacity: var(--disabled-opacity); cursor: default; }

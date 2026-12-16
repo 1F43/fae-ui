@@ -1,0 +1,31 @@
+/** Controls keyboard focus, surface appearance, and spacing for inputs. */
+
+.app-dialog-panel--compact .app-dialog-actions > .accent-button {
+  min-width: var(--dialog-action-min-width);
+}
+
+.app-dialog-panel--compact .accent-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--dialog-focus-ring, var(--focus-ring)) !important;
+  outline-offset: var(--focus-ring-offset);
+}
+
+.app-dialog-input.ui-field-input {
+  height: var(--dialog-input-height, var(--ui-control-height));
+  margin-top: var(--dialog-input-margin, var(--space-2));
+}
+
+.app-dialog-input::placeholder {
+  color: var(--text-disabled);
+}
+
+.app-expand-toggle:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+.app-expand-toggle.is-open {
+  background-color: var(--surface-elevated) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none;
+}

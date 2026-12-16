@@ -1,0 +1,45 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for choice toggle. */
+
+@import './SelectionIndicator.css';
+
+.ui-choice-toggle {
+  --_segment-inset: var(--choice-toggle-inset, var(--tab-selector-inset, var(--segment-inset)));
+  --_gap: var(--choice-toggle-gap, var(--tab-selector-gap, calc(var(--card-gap) / 2)));
+  --_segment-track-radius: var(--choice-toggle-radius, var(--segmented-radius, var(--tab-selector-radius, var(--corner-radius, var(--ui-control-radius)))));
+  --selection-indicator-fill: var(--_choice-custom-color, var(--choice-toggle-selected, var(--ui-control-selected)));
+  --selection-indicator-radius: var(--tab-selector-button-radius, var(--_segment-inner-radius));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-height: var(--choice-toggle-height, var(--segmented-height, var(--ui-control-height)));
+  padding: var(--_segment-inset);
+  gap: var(--_gap);
+  border: var(--_segment-border-width) solid var(--choice-toggle-border, var(--ui-control-border));
+  border-radius: var(--_segment-track-radius);
+  background: var(--choice-toggle-surface, var(--ui-control-surface));
+}
+
+.ui-choice-toggle > button {
+  z-index: 1;
+  min-width: 0;
+  padding-inline: var(--tab-selector-button-padding, var(--ui-control-padding-x));
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--selection-indicator-radius);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font: var(--ui-control-font-weight) var(--choice-toggle-font-size, var(--segmented-font-size, var(--font-size)))/1 var(--font-family-base);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ui-choice-toggle > button:hover:enabled { color: var(--text-primary); }
+.ui-choice-toggle > button[aria-pressed='true'] { color: var(--choice-toggle-selected-text, var(--text-primary)); }
+.ui-choice-toggle[data-custom-color] > button[aria-pressed='true'] {
+  color: var(--choice-toggle-custom-selected-text, var(--clr-surface-a0));
+}
+.ui-choice-toggle > button:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.ui-choice-toggle > button:disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }

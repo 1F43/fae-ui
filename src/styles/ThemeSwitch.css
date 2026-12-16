@@ -1,0 +1,38 @@
+/** Controls motion, reduced motion, and colors for theme switch. */
+
+.ui-theme-switch__icons {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  pointer-events: none;
+}
+
+.ui-theme-switch__icons svg {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-theme-switch__icons .ui-theme-switch__moon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ui-theme-switch[data-theme-value='dark'] .ui-theme-switch__moon,
+.ui-theme-switch[data-theme-value='light'] .ui-theme-switch__sun {
+  opacity: 0;
+  transform: rotate(-50deg) scale(.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-theme-switch__icons svg {
+    transition: opacity var(--motion-fast) var(--motion-easing),
+      transform var(--motion-slide) var(--motion-easing);
+  }
+}

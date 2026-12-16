@@ -1,0 +1,89 @@
+/** Controls keyboard focus, hover feedback, and disabled states for radio group. */
+
+.ui-radio-group {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.ui-radio-options { display: grid; gap: var(--card-gap); }
+.ui-radio-group[data-orientation='horizontal'] .ui-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ui-radio-group label {
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+  min-height: var(--ui-control-height);
+  padding-inline: var(--ui-control-padding-x);
+  cursor: pointer;
+}
+
+.ui-radio-group input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin: 0;
+  border: var(--border-width) solid var(--radio-edge, var(--ui-control-border));
+  border-radius: 50%;
+  background: var(--radio-surface, var(--ui-control-surface));
+  cursor: inherit;
+}
+
+.ui-radio-group input::before {
+  content: '';
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--radio-dot, var(--accent-color));
+  opacity: 0;
+}
+
+.ui-radio-group input:checked {
+  background: var(--radio-selected, var(--ui-control-selected));
+}
+.ui-radio-group input:checked::before { opacity: 1; }
+.ui-radio-group label:hover > input:enabled {
+  background: var(--radio-hover, var(--ui-control-hover, var(--interaction-hover-bg)));
+}
+.ui-radio-group label:hover > input:checked:enabled {
+  background: var(--radio-selected-hover, var(--ui-control-selected-hover));
+}
+.ui-radio-group label:active > input:enabled {
+  background: var(--radio-pressed, var(--ui-control-pressed, var(--interaction-pressed-bg)));
+}
+.ui-radio-group label:active > input:checked:enabled {
+  background: var(--radio-selected-pressed, var(--ui-control-selected-pressed));
+}
+.ui-radio-group input:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--radio-focus, var(--ui-control-focus));
+  outline-offset: var(--focus-ring-offset);
+}
+.ui-radio-group label:has(input:disabled) { opacity: var(--disabled-opacity); cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-radio-group input {
+    transition: background-color var(--motion-fast) var(--motion-easing),
+      scale var(--motion-fast) var(--motion-easing);
+  }
+  .ui-radio-group label:active > input:enabled { scale: var(--motion-press-scale, .995); }
+  .ui-radio-group input::before {
+    scale: .55;
+    transition: opacity var(--motion-fast) var(--motion-easing),
+      scale var(--motion-fast) var(--motion-easing);
+  }
+  .ui-radio-group input:checked::before { scale: 1; }
+}
+
+@media (forced-colors: active) {
+  .ui-radio-group input { appearance: auto; }
+  .ui-radio-group input::before { content: none; }
+  .ui-radio-group input:focus-visible { outline-color: Highlight; }
+}

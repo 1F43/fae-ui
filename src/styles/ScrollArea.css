@@ -1,0 +1,11 @@
+/** Controls overflow, layout, and sizing for scroll area. */
+
+@import '@fae-suite/core/scroll.css';
+
+.ui-scroll-area { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.ui-scroll-area.ui-scroll-frame { height: 100%; }
+.ui-scroll-area[data-auto-size] { display: flex; flex-direction: column; }
+.ui-managed-viewport { height: 100%; width: 100%; box-sizing: border-box; overflow: auto; }
+.ui-managed-viewport[data-axis='y'] { overflow-x: hidden; }
+.ui-managed-viewport[data-axis='x'] { overflow-y: hidden; }
+.ui-scroll-area[data-auto-size] > .ui-managed-viewport { flex: 1 1 auto; min-height: 0; }

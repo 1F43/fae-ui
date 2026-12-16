@@ -1,0 +1,82 @@
+/** Controls surface appearance, positioning, and spacing for application tab islands. */
+
+.application-tab-control[data-appearance='islands'] {
+  --_island-radius: var(--application-tab-island-radius, var(--_tab-radius));
+  --_island-gap: calc(var(--card-gap) / 3);
+  --_island-inset: calc(var(--card-gap) / 2);
+  gap: var(--card-gap);
+}
+.application-tab-control[data-appearance='islands'] > .application-tab-control__overflow {
+  background-color: var(--application-tab-island-strip, var(--surface-primary));
+}
+.application-tab-control[data-appearance='islands'] :is(.application-tab-control__strip, .application-tab-control__row) {
+  gap: var(--_island-gap);
+}
+.application-tab-control[data-appearance='islands'] :is(.application-tab-control__group-slot, .application-tab-control__tab[data-tab-group]) {
+  --_island-fill: color-mix(in srgb, var(--_tab-group-color) 13%, var(--surface-secondary));
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__group-slot {
+  background-color: var(--_island-fill);
+  border-radius: var(--_island-radius);
+  padding-inline: var(--_island-inset);
+}
+.application-tab-control[data-appearance='islands'][data-layout='scroll'] .application-tab-control__group-slot {
+  align-self: stretch;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  margin-inline-start: calc(var(--card-gap) / 2);
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__tab {
+  isolation: isolate;
+  border-radius: var(--_island-radius);
+  background-image: none;
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__tab:is(.is-selected, [data-tab-group]) {
+  background-color: transparent;
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__tab::before {
+  content: '';
+  position: absolute;
+  inset: var(--_island-inset);
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--_island-selection, transparent);
+  background-image: linear-gradient(var(--ui-interaction-tint, transparent), var(--ui-interaction-tint, transparent));
+  pointer-events: none;
+}
+.application-tab-control[data-appearance='islands']:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab::before {
+  inset-block: 0;
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__tab.is-selected {
+  --_island-selection: var(--application-tab-island-selected, var(--surface-elevated));
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__tab[data-tab-group].is-selected {
+  --_island-selection: var(--application-tab-island-selected,
+    color-mix(in srgb, var(--_tab-group-color) 27%, var(--surface-elevated)));
+}
+.application-tab-control[data-appearance='islands'] .application-tab-control__tab[data-tab-group]::after {
+  display: block;
+  inset: 0;
+  block-size: auto;
+  z-index: -2;
+  border: 0;
+  border-radius: var(--_island-radius);
+  background: var(--_island-fill);
+  opacity: 1;
+  scale: 1;
+}
+.application-tab-control[data-appearance='islands'][data-layout='scroll'] .application-tab-control__tab[data-tab-group]::after {
+  inset-inline-start: calc(0px - var(--_island-gap));
+  border-radius: 0;
+}
+.application-tab-control[data-appearance='islands'][data-layout='scroll'] .application-tab-control__group-slot[data-group-end],
+.application-tab-control[data-appearance='islands'][data-layout='scroll'] .application-tab-control__tab[data-group-end]::after {
+  border-start-end-radius: var(--_island-radius);
+  border-end-end-radius: var(--_island-radius);
+}
+.application-tab-control[data-appearance='islands'][data-layout='scroll'] [data-group-end] {
+  margin-inline-end: calc(var(--card-gap) / 2);
+}
+.application-tab-control[data-appearance='islands'] > .application-tab-control__panels {
+  background: var(--surface-secondary);
+}

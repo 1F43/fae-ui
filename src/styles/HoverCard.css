@@ -1,0 +1,32 @@
+/** Controls keyboard focus, hover feedback, and motion for hover card. */
+
+.ui-hover-card { position: relative; display: inline-flex; }
+.ui-hover-card-content {
+  position: absolute;
+  z-index: var(--overlay-z-index, 1000);
+  bottom: calc(100% + var(--space-4));
+  min-width: var(--hover-card-min-width);
+  padding: var(--space-6);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--text-primary, var(--text));
+  background: var(--hover-card-surface, var(--popover-surface, var(--surface-secondary)));
+  border: var(--border-width) solid var(--popover-border, var(--surface-border, var(--border-color)));
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  box-shadow: var(--popover-shadow, var(--surface-elevation, var(--shadow-large, var(--panel-shadow))));
+  transform: translateY(var(--space-2));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-hover-card-content {
+    transition: opacity var(--motion-enter) var(--motion-easing),
+      transform var(--motion-enter) var(--motion-easing), visibility var(--motion-enter);
+  }
+}
+.ui-hover-card-content.is-start { left: 0; }
+.ui-hover-card-content.is-center { left: 50%; transform: translate(-50%, var(--space-2)); }
+.ui-hover-card-content.is-end { right: 0; }
+.ui-hover-card:hover .ui-hover-card-content,
+.ui-hover-card:focus-within .ui-hover-card-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(0); }
+.ui-hover-card:hover .ui-hover-card-content.is-center,
+.ui-hover-card:focus-within .ui-hover-card-content.is-center { transform: translate(-50%, 0); }

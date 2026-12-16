@@ -1,0 +1,14 @@
+/** Controls layout for hamburger menu. */
+
+@import './NavigationRail.css';
+
+.ui-hamburger-menu-resize-host {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+}
+.ui-hamburger-menu-resize-host:has(> .ui-hamburger-menu[data-navigation-placement='end']) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+}
+.ui-hamburger-menu--resizable:not(.is-compact):not(.is-resized) {
+  inline-size: max-content;
+  max-inline-size: 100%;
+}

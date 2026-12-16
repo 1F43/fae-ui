@@ -1,0 +1,39 @@
+/** Controls surface appearance, spacing, and colors for application tab underline. */
+
+.application-tab-control[data-appearance='underline-only'] {
+  --_underline-inset: var(--application-tab-underline-inset, calc(var(--card-gap) / 2));
+  --_underline-width: var(--application-tab-underline-width, var(--indicator-width-strong));
+  --_underline-side-space: calc(var(--application-tab-underline-gap, var(--border-width)) + var(--_underline-width));
+}
+.application-tab-control[data-appearance='underline-only'] .application-tab-control__tab.is-selected {
+  background-color: transparent;
+}
+.application-tab-control[data-appearance='underline-only'] .application-tab-control__tab::after {
+  inset-inline: var(--_underline-inset);
+  block-size: var(--_underline-width);
+  border: 0;
+  border-radius: min(var(--_underline-width), var(--_tab-radius));
+  background: var(--_tab-indicator);
+  scale: none;
+}
+.application-tab-control[data-appearance='underline-only'] .application-tab-control__tab.is-selected::after {
+  opacity: 1;
+}
+.application-tab-control[data-appearance='underline-only'][data-placement='bottom'] .application-tab-control__tab::after {
+  inset-block: 0 auto;
+}
+.application-tab-control[data-appearance='underline-only'][data-placement='start'] .application-tab-control__tab {
+  margin-inline-start: var(--_underline-side-space);
+}
+.application-tab-control[data-appearance='underline-only'][data-placement='end'] .application-tab-control__tab {
+  margin-inline-end: var(--_underline-side-space);
+}
+.application-tab-control[data-appearance='underline-only']:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab::after {
+  inset-block: var(--_underline-inset);
+  inset-inline: calc(0px - var(--_underline-side-space)) auto;
+  inline-size: var(--_underline-width);
+  block-size: auto;
+}
+.application-tab-control[data-appearance='underline-only'][data-placement='end'] .application-tab-control__tab::after {
+  inset-inline: auto calc(0px - var(--_underline-side-space));
+}

@@ -1,0 +1,56 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for temporal picker. */
+
+@import '@fae-suite/core/scroll.css';
+
+.app-temporal-picker-backdrop { position: fixed; inset: 0; }
+.app-temporal-picker-trigger { width: 100%; min-width: 0; height: var(--ui-control-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0 var(--space-4); border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: var(--surface-primary); color: var(--text-primary); font: var(--font-size) var(--font-family-base); cursor: pointer; }
+.app-temporal-picker-trigger span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-temporal-picker-popover { --_temporal-picker-inset: calc(2 * var(--popup-padding)); position: fixed; max-height: min(var(--temporal-picker-max-height), calc(100vh - (2 * var(--overlay-edge-gap)))); overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; border: var(--border-width) solid var(--popover-border, var(--border-color)); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--popover-surface, var(--surface-secondary)); box-shadow: var(--temporal-picker-shadow, var(--popover-shadow, var(--surface-elevation, var(--shadow-large)))); color: var(--text-primary); font: var(--font-size) var(--font-family-base); }
+
+.app-temporal-picker-scroll { position: relative; min-block-size: 0; display: flex; flex-direction: column; overflow: hidden; }
+.app-temporal-picker-viewport { min-block-size: 0; overflow: hidden auto; display: grid; align-content: start; gap: var(--card-gap); padding: var(--_temporal-picker-inset); }
+
+.app-temporal-endpoints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--space-2) + var(--space-half)); }
+.app-temporal-endpoints > button { min-width: 0; min-height: var(--temporal-picker-header-height); display: grid; gap: var(--space-1); padding: calc(var(--space-2) + var(--space-half)) var(--space-4); border: 0; border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: transparent; color: var(--text-secondary); font: inherit; text-align: left; cursor: pointer; }
+.app-temporal-endpoints > button strong { min-width: 0; color: var(--text-primary); font-size: var(--font-size); font-weight: var(--font-weight-medium); white-space: normal; }
+.app-temporal-endpoints > button[aria-selected='true'] { background-color: var(--temporal-selected, var(--selection-highlight-bg)); color: var(--text-primary); }
+
+.app-temporal-picker-month { display: grid; grid-template-columns: var(--control-height) 1fr var(--temporal-picker-year-width) var(--control-height); gap: calc(var(--space-1) + var(--space-half)); align-items: center; }
+.app-temporal-picker-month button,
+.app-temporal-picker-calendar button,
+.app-temporal-month-grid button,
+.app-temporal-year-picker button { min-width: 0; height: var(--ui-control-height-compact); padding: 0 calc(var(--space-2) + var(--space-half)); border: 0; border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: transparent; color: var(--text-secondary); font: inherit; cursor: pointer; }
+.app-temporal-picker-viewport button:hover:enabled { color: var(--text-primary); }
+.app-temporal-picker-month .is-period { color: var(--text-primary); font-weight: var(--font-weight-semibold); }
+.app-temporal-picker-month > button:first-child,
+.app-temporal-picker-month > button:last-child { display: flex; align-items: center; justify-content: center; padding: 0; }
+.app-temporal-picker-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(var(--space-1) + var(--space-half)); }
+.app-temporal-picker-calendar .is-weekday { padding: calc(var(--space-1) + var(--space-half)); color: var(--text-secondary); text-align: center; opacity: var(--muted-opacity); }
+.app-temporal-picker-calendar button.is-selected,
+.app-temporal-month-grid button.is-selected,
+.app-temporal-year-picker button.is-selected { background-color: var(--temporal-selected, var(--selection-highlight-bg)); color: var(--text-primary); }
+.app-temporal-picker-calendar button.is-in-range { border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: color-mix(in srgb, var(--selection-background) 62%, transparent); color: var(--text-secondary); }
+.app-temporal-month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); padding: calc(var(--space-2) + var(--space-half)); border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--surface-primary); }
+.app-temporal-year-picker { display: grid; gap: calc(var(--space-2) + var(--space-half)); padding: calc(var(--space-2) + var(--space-half)); border: var(--border-width) solid color-mix(in srgb, var(--border-color) 75%, transparent); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--surface-primary); }
+.app-temporal-year-picker-nav { min-height: var(--ui-control-height); display: grid; grid-template-columns: var(--ui-control-height) 1fr var(--ui-control-height); align-items: center; color: var(--text-secondary); text-align: center; }
+.app-temporal-year-picker-nav > button { width: var(--ui-control-height); height: var(--ui-control-height); display: flex; align-items: center; justify-content: center; padding: 0; }
+.app-temporal-calendar-arrow:dir(rtl) svg { transform: scaleX(-1); }
+.app-temporal-year-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--space-1) + var(--space-half)); }
+
+.app-temporal-time-pair { display: grid; gap: calc(var(--space-3) + var(--space-half)); }
+.app-temporal-multiple-time { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--card-gap); align-items: center; }
+.app-temporal-multiple-time .app-temporal-time-fields { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+.app-temporal-time-control { min-width: 0; padding: var(--space-2); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--surface-primary); }
+.app-temporal-time-fields { display: grid; grid-template-columns: minmax(var(--temporal-picker-field-width), 1fr) auto minmax(var(--temporal-picker-field-width), 1fr) auto; gap: calc(var(--space-2) + var(--space-half)); align-items: center; }
+.app-temporal-time-spin { width: 100%; min-width: 0; }
+.app-temporal-time-fields input { width: 100%; min-width: 0; height: var(--ui-control-height); box-sizing: border-box; padding: 0 var(--space-2) !important; outline: none; color: var(--text-primary); font-family: var(--font-family-base) !important; font-size: var(--font-size) !important; font-variant-numeric: tabular-nums; text-align: center; }
+.app-temporal-time-fields input:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.app-temporal-time-colon { height: var(--ui-control-height); display: flex; align-items: center; font-size: var(--font-size); }
+.app-mode-toggle.app-temporal-meridiem { display: grid; grid-template-columns: repeat(2, 1fr); }
+
+.app-temporal-preview { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--surface-primary); color: var(--text-secondary); }
+.app-temporal-preview > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.app-temporal-preview > div > div { min-width: 0; display: grid; gap: var(--space-1); }
+.app-temporal-preview strong { min-width: 0; color: var(--text-primary); font-size: var(--font-size); font-weight: var(--font-weight-medium); white-space: normal; }
+.app-temporal-picker-actions { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--card-gap); padding: var(--popup-padding) var(--_temporal-picker-inset) var(--_temporal-picker-inset); }
+.app-temporal-picker-actions .panel-button { height: var(--ui-control-height); font-size: var(--font-size); }

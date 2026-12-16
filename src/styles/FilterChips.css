@@ -1,0 +1,43 @@
+/** Controls keyboard focus, selection feedback, and disabled states for filter chips. */
+
+.app-filter-chips {
+  --selection-indicator-fill: var(--filter-chip-selected, var(--ui-control-selected));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--card-gap);
+}
+
+.app-filter-chips > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--filter-chip-height, var(--toolbar-item-height, var(--ui-control-height)));
+  padding: 0 var(--ui-control-padding-x);
+  border: 0;
+  border-radius: var(--corner-radius);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.app-filter-chips > button[aria-pressed='true'] { color: var(--filter-chip-selected-text, var(--text-primary)); }
+.app-filter-chips:not([data-indicator]) > button[aria-pressed='true'] { background-color: var(--selection-indicator-fill); }
+.app-filter-chips > button:disabled { color: var(--text-disabled); cursor: default; }
+.app-filter-chips > button:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+
+.ui-filter-toolbar {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  flex: none;
+  height: var(--toolbar-height, var(--ui-control-height));
+  min-width: 0;
+  padding-inline: var(--panel-padding, var(--card-gap));
+}
+.ui-filter-toolbar .app-filter-chips {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}

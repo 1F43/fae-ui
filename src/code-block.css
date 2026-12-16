@@ -1,0 +1,9 @@
+/** Loads base, menu, and combo box styles used by this entry point. */
+
+@import './base.css';
+@import '@fae-suite/core/menu.css';
+@import './combo-box.css';
+@import './tabs.css';
+@import './styles/CodeBlock.css';
+@import './styles/CopyableLabel.css';
+@import './styles/Tooltip.css';

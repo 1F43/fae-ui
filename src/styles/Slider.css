@@ -1,0 +1,114 @@
+/** Controls keyboard focus, hover feedback, and disabled states for slider. */
+
+.ui-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--card-gap);
+  align-items: center;
+}
+
+.ui-slider output {
+  grid-area: 1 / 2;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.ui-slider-track, .ui-range-track) {
+  display: grid;
+  grid-column: 1 / -1;
+  align-items: center;
+  height: var(--ui-control-height);
+}
+
+:is(.ui-slider-track, .ui-range-track)::before {
+  content: '';
+  grid-area: 1 / 1;
+  block-size: var(--slider-track-height, calc(var(--icon-size) / 4));
+  border-radius: var(--slider-track-radius, var(--ui-control-radius-small));
+  background: var(--slider-track-fill, var(--slider-track-color, color-mix(in srgb, var(--text-secondary) 28%, var(--surface-primary))));
+  box-shadow: var(--slider-track-shadow, inset 0 0 0 var(--border-width) var(--slider-track-border, var(--border-color)), var(--shadow-sm));
+  pointer-events: none;
+}
+
+.ui-slider input {
+  --_thumb-color: var(--slider-thumb-color, var(--accent-color));
+  appearance: none;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: var(--icon-size);
+  margin: 0;
+  background: transparent;
+}
+
+.ui-range-track input { pointer-events: none; }
+.ui-slider[data-orientation="vertical"] :is(.ui-slider-track, .ui-range-track) {
+  justify-items: center;
+  height: calc(var(--ui-control-height) * 4);
+  width: var(--ui-control-height);
+}
+
+.ui-slider[data-orientation="vertical"] :is(.ui-slider-track, .ui-range-track)::before {
+  inline-size: var(--slider-track-height, calc(var(--icon-size) / 4));
+  block-size: 100%;
+}
+
+.ui-slider[data-orientation="vertical"] input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  height: 100%;
+  width: var(--icon-size);
+}
+.ui-slider input:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: var(--focus-ring-offset); }
+.ui-slider input:disabled { opacity: var(--disabled-opacity); }
+
+.ui-slider input:hover:enabled {
+  --_thumb-color: color-mix(in srgb, var(--slider-thumb-color, var(--accent-color)) 80%, var(--text-primary));
+  --_thumb-halo: color-mix(in srgb, var(--accent-color) 22%, transparent);
+  --_thumb-hover-scale: var(--motion-hover-scale);
+}
+.ui-slider input:active:enabled {
+  --_thumb-color: color-mix(in srgb, var(--slider-thumb-color, var(--accent-color)) 82%, var(--surface-primary));
+  --_thumb-halo: color-mix(in srgb, var(--accent-color) 35%, transparent);
+  --_thumb-press-scale: var(--motion-press-scale, .995);
+  --_thumb-cursor: grabbing;
+}
+
+.ui-slider input::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 0;
+  border-radius: 50%;
+  background: var(--_thumb-color);
+  box-shadow: var(--slider-thumb-shadow, inset 0 0 0 var(--border-width) var(--slider-thumb-border, var(--border-color)), var(--shadow-sm)),
+    0 0 0 var(--indicator-width-strong) var(--_thumb-halo, transparent);
+  cursor: var(--_thumb-cursor, grab);
+}
+.ui-slider input::-moz-range-thumb {
+  pointer-events: auto;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 0;
+  border-radius: 50%;
+  background: var(--_thumb-color);
+  box-shadow: var(--slider-thumb-shadow, inset 0 0 0 var(--border-width) var(--slider-thumb-border, var(--border-color)), var(--shadow-sm)),
+    0 0 0 var(--indicator-width-strong) var(--_thumb-halo, transparent);
+  cursor: var(--_thumb-cursor, grab);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-slider input {
+    --_thumb-scale: calc(var(--_thumb-hover-scale, 1) * var(--_thumb-press-scale, 1));
+    --_thumb-transition: background-color var(--motion-fast) var(--motion-easing),
+      box-shadow var(--motion-fast) var(--motion-easing),
+      scale var(--motion-fast) var(--motion-easing);
+  }
+  .ui-slider input::-webkit-slider-thumb {
+    scale: var(--_thumb-scale, 1);
+    transition: var(--_thumb-transition);
+  }
+  .ui-slider input::-moz-range-thumb {
+    scale: var(--_thumb-scale, 1);
+    transition: var(--_thumb-transition);
+  }
+}

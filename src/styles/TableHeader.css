@@ -1,0 +1,50 @@
+/** Controls overflow, layout, and text sizing for table header. */
+
+@import '../theme/metrics.css';
+.data-grid-table {
+  --data-grid-line-height: calc(var(--font-size) * 1.35);
+  --data-grid-cell-padding-block: var(--grid-cell-padding-block, var(--space-1));
+  --data-grid-cell-padding-inline: var(--grid-cell-padding-inline, var(--space-3));
+  --data-grid-row-height: calc(var(--data-grid-line-height) + var(--data-grid-cell-padding-block) * 2 + var(--border-width));
+}
+
+.data-grid-table-header {
+  background: var(--surface-secondary);
+  border-bottom: var(--border-width) solid var(--border-color);
+  box-shadow: var(--grid-header-shadow, var(--surface-elevation, var(--shadow-medium)));
+}
+
+.data-grid-table-heading {
+  position: relative;
+  min-width: 0;
+  height: var(--data-grid-row-height);
+  color: var(--text-secondary);
+  font-size: var(--font-size);
+  line-height: var(--data-grid-line-height);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+}
+
+.data-grid-table-heading.has-separator::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2) + var(--space-half));
+  right: 0;
+  bottom: calc(var(--space-2) + var(--space-half));
+  width: var(--border-width);
+  transform: translateX(50%);
+  background: var(--border-color);
+  pointer-events: none;
+}
+
+.data-grid-table-heading-content {
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-2) + var(--space-half));
+  padding: var(--data-grid-cell-padding-block) var(--data-grid-cell-padding-inline);
+}

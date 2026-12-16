@@ -1,0 +1,23 @@
+/** Controls layout, surface appearance, and spacing for sidebar navigation. */
+
+@import './NavigationRail.css';
+
+.ui-sidebar-navigation {
+  --_rail-padding: var(--sidebar-navigation-padding, var(--rail-padding, var(--panel-padding)));
+  background-color: var(--sidebar-navigation-surface, var(--rail-surface, var(--surface-secondary)));
+  border-radius: var(--sidebar-navigation-radius, var(--rail-radius, 0px));
+}
+
+.ui-sidebar-navigation__viewport {
+  display: grid;
+  align-content: start;
+  gap: var(--card-gap);
+}
+.ui-sidebar-navigation .app-accordion__content { padding-inline-end: 0; }
+.ui-sidebar-navigation:is(.is-compact, [data-navigation-axis='horizontal']) .app-accordion__header { display: none; }
+.ui-sidebar-navigation:is(.is-compact, [data-navigation-axis='horizontal']) .app-accordion__content { padding: 0; }
+.ui-sidebar-navigation[data-navigation-axis='horizontal'] .ui-sidebar-navigation__viewport {
+  display: flex;
+  align-items: center;
+}
+.ui-sidebar-navigation[data-navigation-axis='horizontal'] .app-accordion { min-inline-size: max-content; }

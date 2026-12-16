@@ -1,0 +1,48 @@
+/** Controls keyboard focus, surface appearance, and spacing for colors. */
+
+.app-color-picker-popover input[type='text'],
+.app-color-picker-popover .app-color-picker-apply {
+  height: var(--ui-control-height-compact) !important;
+  min-height: var(--ui-control-height-compact);
+}
+
+.app-color-picker-trigger:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: var(--focus-ring-offset-small);
+}
+
+.app-color-picker-hue {
+  width: 100%;
+  height: var(--color-picker-hue-height);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: var(--corner-radius);
+  outline: none;
+  cursor: var(--ui-cursor-pointer, pointer);
+  background: var(--color-picker-hue-spectrum);
+}
+
+.app-color-picker-hue::-webkit-slider-thumb {
+  width: var(--color-picker-hue-thumb-width);
+  height: var(--icon-size);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: calc(var(--button-radius) / 2);
+  background: var(--color-picker-indicator, var(--text-primary));
+  box-shadow: var(--shadow-sm);
+}
+
+.app-color-picker-hue::-moz-range-thumb {
+  width: var(--color-picker-hue-thumb-width);
+  height: var(--icon-size);
+  border: 0;
+  border-radius: calc(var(--button-radius) / 2);
+  background: var(--color-picker-indicator, var(--text-primary));
+  box-shadow: var(--shadow-sm);
+}
+
+.app-color-picker-hue:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: var(--focus-ring-offset); }

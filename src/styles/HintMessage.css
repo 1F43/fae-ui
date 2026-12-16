@@ -1,0 +1,63 @@
+/** Controls layout, surface appearance, and spacing for hint message. */
+
+.app-hint-message {
+  --app-hint-color: var(--hint-info-color, var(--info-color, var(--clr-info-a20, var(--text-secondary))));
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hint-gap, var(--card-gap));
+  width: 100%;
+  min-width: 0;
+  color: var(--hint-text-color, var(--text-primary));
+  font: var(--font-weight-regular) var(--font-size)/var(--line-height-control) var(--font-family-base);
+}
+.app-hint-message--success { --app-hint-color: var(--hint-success-color, var(--success-color, var(--clr-success-a20))); }
+.app-hint-message--warning { --app-hint-color: var(--hint-warning-color, var(--warning-color, var(--clr-warning-a20))); }
+.app-hint-message--error { --app-hint-color: var(--hint-error-color, var(--danger-color, var(--clr-danger-a20))); }
+
+.app-hint-message__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  block-size: 1lh;
+  inline-size: var(--hint-icon-size, var(--icon-size));
+  color: var(--app-hint-color);
+}
+.app-hint-message > .app-hint-message__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-hint-message > .app-hint-message__icon svg {
+  max-block-size: 100%;
+}
+.app-hint-message__icon svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+}
+.app-hint-message__content { min-width: 0; overflow-wrap: anywhere; }
+
+.app-panel-hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.app-panel-hint .app-hint-message,
+.app-hint-message.app-hint-message--panel {
+  justify-content: flex-start;
+  width: min(100%, var(--panel-hint-max-width));
+  padding: var(--panel-hint-padding, var(--panel-padding));
+  border: var(--border-width) solid var(--panel-hint-border, var(--border-color));
+  border-radius: var(--panel-hint-radius, var(--corner-radius, var(--ui-control-radius)));
+  background: var(--panel-hint-background, color-mix(in srgb, var(--app-hint-color) 9%, transparent));
+  text-align: start;
+}

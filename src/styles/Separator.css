@@ -1,0 +1,18 @@
+/** Controls surface appearance and spacing for separator. */
+
+.ui-separator {
+  display: block;
+  flex: none;
+  align-self: stretch;
+  border: 0;
+  background: var(--separator-color, var(--border-color));
+}
+.ui-separator[data-orientation='horizontal'] {
+  inline-size: var(--separator-width, 100%);
+  block-size: var(--separator-thickness);
+}
+.ui-separator[data-orientation='vertical'] {
+  inline-size: var(--separator-thickness);
+  min-block-size: var(--separator-length, calc(var(--icon-size) + 2 * var(--border-width)));
+  margin-block: auto;
+}

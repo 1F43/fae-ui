@@ -1,0 +1,92 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for image. */
+
+.ui-image, .ui-image-preview {
+  --_image-tools-surface: var(--image-tools-background, var(--surface-elevated, var(--surface-secondary)));
+  --_image-tools-color: var(--image-operation-color, var(--text-primary));
+}
+.ui-image { position: relative; display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+.ui-image__thumbnail, .ui-image__placeholder, .ui-image__trigger, .ui-image-preview__stage img {
+  border-radius: var(--image-radius, var(--corner-radius, var(--ui-control-radius)));
+}
+.ui-image__trigger {
+  position: relative; display: block; max-inline-size: 100%; overflow: hidden;
+  padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: zoom-in;
+}
+.ui-image__thumbnail { display: block; max-inline-size: 100%; block-size: auto; object-fit: cover; }
+.ui-image__placeholder { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.ui-image__progress { position: absolute; inset-inline: 0; inset-block-end: 0; width: 100%; height: var(--popup-padding); accent-color: var(--accent-color); }
+.ui-image__unavailable { display: inline-block; padding: var(--panel-padding); color: var(--text-secondary); }
+.ui-image__affordance {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--popup-padding);
+  background: var(--image-mask, color-mix(in srgb, var(--_image-tools-surface) 85%, transparent));
+  color: var(--_image-tools-color); opacity: 0;
+  transition: opacity var(--motion-fast) var(--motion-easing);
+}
+.ui-image__trigger:is(:hover, :focus-visible) .ui-image__affordance { opacity: 1; }
+.ui-image__affordance[data-placement=top] { inset-block-end: auto; padding-block: var(--popup-padding); }
+.ui-image__affordance[data-placement=bottom] { inset-block-start: auto; padding-block: var(--popup-padding); }
+.ui-image__trigger:active .ui-image__affordance { background: var(--_image-tools-surface); }
+dialog.ui-image-preview {
+  --_image-action-size: var(--ui-control-height);
+  --_image-edge-inset: max(var(--panel-padding), env(safe-area-inset-left), env(safe-area-inset-right));
+  --_image-stage-inset: calc(var(--_image-edge-inset) + var(--card-gap));
+  position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; overflow: hidden; border: 0; outline: 0; background: transparent; box-shadow: none;
+  color: var(--_image-tools-color); font: var(--font-size)/var(--line-height-control) var(--font-family-base);
+}
+.ui-image-preview::backdrop, .app-dialog-backdrop:has(> .ui-image-preview):not(.ui-dialog-native-host) {
+  background: var(--image-mask, var(--dialog-overlay-bg));
+}
+.ui-image-preview[data-gallery] { --_image-stage-inset: calc(var(--_image-edge-inset) + var(--_image-action-size) + var(--card-gap)); }
+.ui-image-preview__stage {
+  position: absolute; inset-block: 0; inset-inline: var(--_image-stage-inset);
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden;
+}
+.ui-image-preview[data-clear-mask]::backdrop, .app-dialog-backdrop:has(> .ui-image-preview[data-clear-mask]):not(.ui-dialog-native-host) { background: transparent; }
+.ui-image-preview[data-blur-mask]::backdrop, .app-dialog-backdrop:has(> .ui-image-preview[data-blur-mask]):not(.ui-dialog-native-host) { backdrop-filter: blur(var(--popup-padding)); }
+.ui-image-preview__stage img {
+  display: block; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
+  object-fit: contain; touch-action: none; user-select: none; cursor: zoom-in;
+}
+.ui-image-preview__stage[data-pan] img { cursor: grab; }
+.ui-image-preview__stage[data-pan] img:active { cursor: grabbing; }
+.ui-image-preview__action, .ui-image-preview__toolbar, .ui-image-preview__caption, .ui-image-preview__count {
+  border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--_image-tools-surface);
+}
+.ui-image-preview__action {
+  display: inline-grid; place-items: center; inline-size: var(--_image-action-size); block-size: var(--_image-action-size);
+  flex: none; padding: 0; border: 0; color: inherit; cursor: pointer;
+}
+.ui-image-preview__action svg { width: var(--icon-size); height: var(--icon-size); }
+.ui-image-preview :is(button:enabled, a).ui-image-preview__action:hover {
+  background: color-mix(in srgb, var(--_image-tools-surface), currentColor 12%);
+}
+.ui-image-preview :is(button:enabled, a).ui-image-preview__action:is(:active, [aria-pressed='true']) {
+  background: color-mix(in srgb, var(--_image-tools-surface), currentColor 20%);
+}
+.ui-image-preview__action:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.ui-image-preview__close, .ui-image-preview__count { position: absolute; inset-block-start: max(var(--panel-padding), env(safe-area-inset-top)); }
+.ui-image-preview__close, .ui-image-preview__next { inset-inline-end: var(--_image-edge-inset); }
+.ui-image-preview__count, .ui-image-preview__previous { inset-inline-start: var(--_image-edge-inset); }
+.ui-image-preview__count, .ui-image-preview__caption {
+  padding: var(--popup-padding) var(--ui-control-padding-x);
+  color: var(--image-operation-color, var(--text-secondary));
+}
+.ui-image-preview__previous, .ui-image-preview__next { position: absolute; inset-block-start: 50%; translate: 0 -50%; }
+.ui-image-preview__footer {
+  position: absolute; inset-inline: var(--_image-edge-inset); bottom: max(var(--panel-padding), env(safe-area-inset-bottom));
+  display: grid; justify-items: center; gap: var(--popup-padding); pointer-events: none;
+}
+.ui-image-preview__toolbar {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; padding: var(--popup-padding);
+  max-inline-size: 100%; pointer-events: auto;
+}
+.ui-image-preview__toolbar > span:empty { display: none; }
+.ui-image-preview__toolbar .ui-image-preview__action { background: transparent; }
+.ui-image-preview__caption { max-inline-size: 100%; overflow-wrap: anywhere; text-align: center; }
+.ui-image__trigger:focus-visible, .ui-image-preview__action:focus-visible { outline: var(--focus-ring-width) solid currentColor; outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.ui-image [hidden], .ui-image-preview [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .ui-image__affordance { transition: none; } }
+@media (pointer: coarse) {
+  dialog.ui-image-preview { --_image-action-size: max(var(--touch-target-size), var(--ui-control-height)); }
+}

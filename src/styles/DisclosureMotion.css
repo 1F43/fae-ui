@@ -1,0 +1,3 @@
+/** Targets motion scope elements so disclosure motion rules stay scoped to their views. */
+
+@import '@fae-suite/core/disclosure-motion.css';

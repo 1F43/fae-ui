@@ -1,0 +1,75 @@
+/** Controls keyboard focus, disabled states, and overflow for workspace controls. */
+
+:where(:root, .light-theme) {
+  --ui-control-surface: var(--surface-primary);
+  --ui-control-border: var(--border-color);
+  --ui-control-radius: var(--corner-radius);
+  --ui-control-focus: var(--focus-ring);
+  --ui-control-selected: var(--selection-highlight-bg, var(--selection-background, color-mix(in srgb, var(--accent-color) 50%, transparent)));
+  --ui-navigation-selected: color-mix(in srgb, var(--accent-color) 12%, transparent);
+  --ui-control-selected-hover: color-mix(in srgb, var(--ui-control-selected) 92%, var(--text-primary));
+  --ui-control-selected-pressed: color-mix(in srgb, var(--ui-control-selected) 85%, var(--border-color));
+  --ui-control-gap: var(--panel-padding);
+}
+:is(.email-input, .phone-input, .ui-field-input) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--ui-control-height);
+  border: var(--border-width) solid var(--field-border, var(--ui-control-border));
+  border-radius: var(--field-radius, var(--ui-control-radius));
+  padding-inline: var(--ui-control-padding-x);
+  background-color: var(--field-surface, var(--ui-control-surface));
+  color: var(--text-primary);
+  font: inherit;
+}
+:is(.email-input, .phone-input, .ui-field-input):focus-visible {
+  outline: var(--focus-ring-width) solid var(--field-focus, var(--ui-control-focus));
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+.ui-field-input[aria-invalid='true'] {
+  border-color: var(--field-border, var(--ui-control-border));
+}
+:is(.email-input, .phone-input, .ui-field-input)[data-validation-warning] {
+  box-shadow: inset 0 calc(-1 * var(--indicator-width)) var(--field-invalid-indicator, var(--validation-color, var(--danger-color, var(--text-secondary))));
+}
+textarea.ui-field-input {
+  display: block;
+  min-height: calc(var(--ui-control-height) * 2);
+  padding-block: var(--ui-control-gap);
+  resize: vertical;
+  overflow: auto;
+}
+textarea.ui-field-input[data-autosize] {
+  min-height: 0;
+  line-height: var(--field-line-height);
+  resize: none;
+}
+.ui-field-scroll {
+  position: relative;
+}
+.ui-field {
+  display: grid;
+  gap: var(--card-gap);
+}
+.ui-field > small {
+  font-size: var(--field-description-size, var(--font-size));
+  color: var(--text-secondary);
+}
+.ui-field > small[data-error] {
+  color: var(--danger-color);
+}
+.ui-field :disabled {
+  opacity: var(--disabled-opacity);
+}
+.ui-prompt-viewport {
+  display: grid;
+  gap: var(--dialog-content-gap, var(--ui-control-gap));
+}
+.ui-prompt-viewport > :is(.app-dialog-title, .app-dialog-message, .app-dialog-actions) {
+  margin: 0;
+}
+.ui-prompt-viewport > .app-dialog-actions {
+  padding-top: var(--card-gap);
+  position: static;
+}

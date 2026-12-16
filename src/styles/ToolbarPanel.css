@@ -1,0 +1,39 @@
+/** Controls overflow, layout, and surface appearance for toolbar panel. */
+
+.ui-toolbar-panel {
+  position: fixed;
+  z-index: var(--z-app-popover, 2000001);
+  width: max-content;
+  max-width: calc(100vw - var(--panel-padding) * 2);
+  max-height: min(var(--toolbar-panel-max-height, calc(var(--ui-control-height) * 18)), var(--_available-height, 100vh));
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--border-width) solid var(--popover-border, var(--ui-control-border));
+  border-radius: var(--ui-control-radius);
+  background: var(--popover-surface, var(--surface-secondary));
+  color: var(--text-primary);
+  box-shadow: var(--popover-shadow, var(--shadow-large));
+  font: var(--font-size) var(--font-family-base);
+}
+.ui-toolbar-panel__scroll { position: relative; min-height: 0; flex: 0 1 auto; display: flex; }
+.ui-toolbar-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  padding: var(--panel-padding);
+  box-sizing: border-box;
+  overflow: auto;
+  flex: auto;
+  min-width: 0;
+}
+.ui-toolbar-panel__body > * { flex-shrink: 0; }
+.ui-toolbar-panel__footer:not(:empty) {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--card-gap);
+  flex: none;
+  padding: var(--panel-padding);
+  border-top: var(--border-width) solid var(--ui-control-border);
+}

@@ -1,0 +1,73 @@
+/** Controls keyboard focus, hover feedback, and disabled states for control states. */
+
+.app-surface-icon-button {
+  box-sizing: border-box;
+  width: var(--surface-icon-button-size, var(--ui-control-height));
+  height: var(--surface-icon-button-size, var(--ui-control-height));
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--button-radius);
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+  box-shadow: var(--surface-icon-button-shadow, var(--surface-elevation, var(--shadow-sm)));
+  cursor: var(--ui-cursor-pointer, pointer);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.app-surface-icon-button svg {
+  display: block;
+  flex: none;
+}
+
+.app-remove-icon:not([width]) { width: var(--icon-size); height: var(--icon-size); }
+
+.app-surface-icon-button:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+
+.app-compact-icon-button {
+  width: var(--control-size-small);
+  min-width: var(--control-size-small);
+  height: var(--control-size-small);
+  min-height: var(--control-size-small);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: var(--ui-cursor-pointer, pointer);
+  line-height: 1;
+}
+
+.app-compact-icon-button:where(:not(.app-visibility-toggle)):hover:enabled {
+  background: var(--interaction-hover-bg) !important;
+  color: var(--text-primary);
+}
+
+.app-compact-icon-button:where(:not(.app-visibility-toggle)):active:not(:disabled) {
+  background: var(--interaction-pressed-bg) !important;
+  color: var(--text-primary);
+}
+
+.app-visibility-toggle:hover:enabled { color: var(--text-primary); }
+.app-visibility-toggle:active:enabled { color: var(--text-secondary); }
+.app-compact-icon-button:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-compact-icon-button {
+    transition: background-color var(--motion-fast) var(--motion-easing), color var(--motion-fast) var(--motion-easing);
+  }
+}
+
+.app-compact-icon-button:disabled {
+  cursor: var(--ui-cursor-disabled, not-allowed);
+  opacity: var(--disabled-opacity);
+}

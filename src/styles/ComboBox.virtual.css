@@ -1,0 +1,14 @@
+/** Controls positioning and sizing for combo box virtual. */
+
+.app-combobox-options.is-windowed {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.app-combobox-options.is-windowed > .app-combobox-virtual-item {
+  position: absolute;
+  top: 0;
+  inset-inline: var(--popup-padding);
+  width: auto;
+}

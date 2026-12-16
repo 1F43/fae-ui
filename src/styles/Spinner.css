@@ -1,0 +1,31 @@
+/** Controls motion, reduced motion, and surface appearance for spinner. */
+
+@import '../theme/metrics.css';
+.ui-spinner {
+  --_spinner-color: var(--spinner-color, var(--accent-color, currentColor));
+  --_spinner-size: var(--spinner-size);
+  --_spinner-duration: calc(var(--spinner-duration) * var(--motion-scale));
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  inline-size: var(--_spinner-size);
+  block-size: var(--_spinner-size);
+  vertical-align: middle;
+  --_stroke: min(var(--spinner-stroke, var(--indicator-width)), calc(var(--_spinner-size) / 2));
+  --_cap: calc(var(--_stroke) / 2);
+  --_end: var(--_spinner-color) calc(var(--_cap) - var(--spinner-edge-softness)), transparent calc(var(--_cap) + var(--spinner-edge-softness));
+  background:
+    radial-gradient(circle at 50% var(--_cap), var(--_end)),
+    radial-gradient(circle at calc(100% - var(--_cap)) 50%, var(--_end)),
+    conic-gradient(var(--_spinner-color) 25%, var(--spinner-track, var(--border-color, transparent)) 0);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--_stroke) - var(--spinner-edge-softness)),
+    var(--highlight-color) calc(100% - var(--_stroke) + var(--spinner-edge-softness)), var(--highlight-color) calc(100% - var(--spinner-edge-softness)), transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-spinner { animation: ui-spinner-turn var(--_spinner-duration) linear infinite; }
+}
+
+@keyframes ui-spinner-turn {
+  to { transform: rotate(1turn); }
+}

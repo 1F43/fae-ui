@@ -1,0 +1,43 @@
+/** Controls keyboard focus, disabled states, and overflow for file picker. */
+
+.ui-file-picker { display: block; width: 100%; min-width: 0; }
+.ui-file-picker__native { display: none; }
+.ui-file-picker__button {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: var(--ui-control-height);
+  align-items: center;
+  gap: var(--ui-control-padding-x);
+  border: var(--border-width) solid var(--editor-border, var(--border-color));
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background-color: var(--editor, var(--surface-primary));
+  color: var(--text-primary);
+  padding: 0 var(--ui-control-padding-x);
+  box-shadow: var(--editor-control-shadow, none);
+  font: var(--font-weight-regular) var(--font-size)/1 var(--font-family-base);
+  text-align: left;
+  cursor: pointer;
+}
+.ui-file-picker__icon { width: var(--icon-size); height: var(--icon-size); flex: 0 0 auto; color: var(--text-secondary); }
+.ui-file-picker__name { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-file-picker__name--empty { color: var(--text-secondary); }
+.ui-file-picker__action:not(.ui-standard-button) {
+  flex: 0 0 auto;
+  border-radius: var(--ui-control-radius-small);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  padding: calc(var(--ui-control-padding-x) / 2) var(--ui-control-padding-x);
+  font-weight: var(--ui-control-font-weight);
+  white-space: nowrap;
+}
+.ui-file-picker__button:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.ui-file-picker[data-drag-active] .ui-file-picker__button {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+.ui-file-picker__button:disabled { color: var(--control-disabled, var(--text-disabled)); cursor: not-allowed; }
+.ui-file-picker__button:disabled .ui-file-picker__icon,
+.ui-file-picker__button:disabled .ui-file-picker__action { color: var(--control-disabled, var(--text-disabled)); }
+.ui-file-picker__button[aria-invalid="true"] { border-color: var(--file-picker-border, var(--border-color)); color: var(--danger-color); }

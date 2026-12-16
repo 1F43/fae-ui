@@ -1,0 +1,183 @@
+/** Controls keyboard focus, hover feedback, and disabled states for image comparison. */
+
+@property --_comparison-position {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+.ui-image-comparison {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border-radius: var(--corner-radius);
+  color: var(--text-primary);
+  font: var(--font-size)/normal var(--font-family-base);
+  box-shadow: var(--surface-elevation, var(--shadow-medium));
+}
+.ui-image-comparison[data-framed] {
+  padding: var(--comparison-padding, var(--panel-padding));
+  border: var(--border-width) solid var(--border-color);
+  background: var(--surface-secondary);
+}
+.ui-image-comparison__stage {
+  --_comparison-handle-size: var(--comparison-handle-size, var(--ui-control-height));
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: var(--_comparison-ratio, var(--comparison-aspect-ratio, 16 / 9));
+  border-radius: inherit;
+  background: var(--surface-primary);
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+}
+.ui-image-comparison__stage[data-orientation='vertical'] { touch-action: pan-x pinch-zoom; cursor: ns-resize; }
+.ui-image-comparison__stage:is([data-interaction='handle'], [data-disabled]) { touch-action: auto; cursor: default; }
+.ui-image-comparison__media {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ui-image-comparison__pane {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--comparison-pane-background, var(--surface-primary));
+}
+.ui-image-comparison__pane[data-side='before'] {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--_comparison-position)) 0 0);
+}
+.ui-image-comparison__stage:dir(rtl) .ui-image-comparison__pane[data-side='before'] {
+  clip-path: inset(0 0 0 calc(100% - var(--_comparison-position)));
+}
+.ui-image-comparison__stage[data-orientation='vertical'] .ui-image-comparison__pane[data-side='before'] {
+  clip-path: inset(0 0 calc(100% - var(--_comparison-position)));
+}
+.ui-image-comparison__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: var(--_comparison-fit, cover);
+}
+.ui-image-comparison__label {
+  position: absolute;
+  inset-block-start: var(--popup-padding);
+  inset-inline-start: var(--popup-padding);
+  max-inline-size: calc(100% - 2 * var(--popup-padding));
+  box-sizing: border-box;
+  padding: var(--popup-padding) var(--ui-control-padding-x);
+  border-radius: var(--button-radius, var(--corner-radius));
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.ui-image-comparison__pane[data-side='after'] > .ui-image-comparison__label { inset-inline: auto var(--popup-padding); }
+.ui-image-comparison__stage[data-orientation='vertical'] .ui-image-comparison__pane[data-side='after'] > .ui-image-comparison__label {
+  inset-block: auto var(--popup-padding);
+  inset-inline: var(--popup-padding) auto;
+}
+.ui-image-comparison__status { color: var(--text-secondary); padding: var(--panel-padding); text-align: center; }
+.ui-image-comparison__divider {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--_comparison-position);
+  inline-size: var(--comparison-divider-width);
+  background-color: var(--comparison-divider-color, var(--surface-elevated));
+  translate: -50% 0;
+  pointer-events: none;
+}
+.ui-image-comparison__stage[data-pressed][data-dragging] > .ui-image-comparison__divider {
+  background-color: var(--comparison-divider-drag-color, color-mix(in srgb, var(--comparison-divider-color, var(--surface-elevated)) 82%, var(--text-secondary)));
+}
+.ui-image-comparison__stage:not([data-intro]):is([data-before-empty], [data-after-empty]) > .ui-image-comparison__divider { opacity: 0; }
+.ui-image-comparison__handle {
+  position: absolute;
+  inset-inline-start: var(--_comparison-position);
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_comparison-handle-size);
+  block-size: var(--_comparison-handle-size);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--button-radius, var(--corner-radius));
+  background: linear-gradient(var(--ui-interaction-tint, transparent), var(--ui-interaction-tint, transparent)),
+    var(--comparison-handle-background, var(--surface-elevated));
+  color: var(--comparison-handle-color, var(--text-primary));
+  box-shadow: var(--control-shadow, var(--shadow-medium));
+  translate: -50% -50%;
+  cursor: grab;
+}
+.ui-image-comparison__stage:dir(rtl) > .ui-image-comparison__divider { translate: 50% 0; }
+.ui-image-comparison__stage:dir(rtl) > .ui-image-comparison__handle { translate: 50% -50%; }
+.ui-image-comparison__stage[data-orientation='vertical'] > .ui-image-comparison__divider {
+  inset-block: var(--_comparison-position) auto;
+  inset-inline: 0;
+  block-size: var(--comparison-divider-width);
+  inline-size: auto;
+  translate: 0 -50%;
+}
+.ui-image-comparison__stage[data-orientation='vertical'] > .ui-image-comparison__handle {
+  inset-block-start: var(--_comparison-position);
+  inset-inline-start: 50%;
+}
+.ui-image-comparison__handle::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--_comparison-handle-size) / -4);
+}
+.ui-image-comparison__icon { display: flex; direction: ltr; pointer-events: none; }
+.ui-image-comparison__icon > svg {
+  inline-size: min(var(--icon-size), calc(var(--_comparison-handle-size) / 2 - var(--border-width)));
+  block-size: var(--icon-size);
+}
+.ui-image-comparison__stage[data-orientation='vertical'] .ui-image-comparison__icon { rotate: 90deg; }
+.ui-image-comparison__stage[data-interaction='handle'] > .ui-image-comparison__handle { touch-action: none; }
+.ui-image-comparison__stage[data-disabled] > .ui-image-comparison__handle { cursor: default; opacity: var(--disabled-opacity); }
+.ui-image-comparison__stage:not([data-disabled]) > .ui-image-comparison__handle:hover {
+  --ui-interaction-tint: var(--control-hover, var(--hover-background));
+}
+.ui-image-comparison__stage[data-pressed],
+.ui-image-comparison__stage[data-pressed] > .ui-image-comparison__handle { cursor: grabbing; }
+.ui-image-comparison__stage[data-pressed]:not([data-disabled]) > .ui-image-comparison__handle {
+  --ui-interaction-tint: var(--control-pressed, var(--pressed-background));
+}
+.ui-image-comparison__stage > .ui-image-comparison__input {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: var(--border-width);
+  block-size: var(--border-width);
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-image-comparison__stage:has(.ui-image-comparison__input:focus-visible) > .ui-image-comparison__handle {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-image-comparison__stage[data-animate]:not([data-dragging], [data-intro]) {
+    transition: --_comparison-position var(--motion-slide) var(--motion-easing);
+  }
+  .ui-image-comparison__stage[data-animate][data-intro] {
+    animation: ui-image-comparison-reveal calc(3 * var(--motion-slide)) var(--motion-easing) var(--motion-enter) backwards;
+  }
+  .ui-image-comparison__stage[data-animate] > .ui-image-comparison__divider {
+    transition: background-color var(--motion-fast) var(--motion-easing);
+  }
+  .ui-image-comparison__stage[data-animate] > .ui-image-comparison__handle {
+    transition: --ui-interaction-tint var(--motion-fast) var(--motion-easing), scale var(--motion-fast) var(--motion-easing);
+  }
+  .ui-image-comparison__stage[data-animate][data-pressed] > .ui-image-comparison__handle { scale: var(--motion-press-scale); }
+}
+
+@keyframes ui-image-comparison-reveal {
+  from { --_comparison-position: var(--_comparison-intro-start); }
+}

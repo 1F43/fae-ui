@@ -1,0 +1,17 @@
+/** Controls keyboard focus, layout, and surface appearance for check tree. */
+
+.app-check-tree { display: grid; min-width: 0; gap: var(--space-2); }
+.app-check-tree__summary { justify-self: end; color: var(--text-muted, var(--text-secondary)); font-variant-numeric: tabular-nums; }
+.app-check-tree :is(.app-check-tree__root, .app-check-tree__branch) { display: grid; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.app-check-tree__branch { margin-inline-start: calc(var(--ui-disclosure-size) + var(--space-4)) !important; padding-inline-start: 0 !important; }
+.app-check-tree__row { display: grid; min-height: var(--ui-control-height); grid-template-columns: var(--ui-disclosure-size) minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding-block: calc(var(--space-1) + var(--space-half)); }
+.app-check-tree__item:focus-visible { outline: none; }
+.app-check-tree__item:focus-visible > .app-check-tree__row {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+  border-radius: var(--ui-control-radius);
+}
+.app-check-tree__expand { padding: 0; }
+.app-check-tree__leaf-indent { width: var(--ui-disclosure-size); }
+.app-check-tree__row .checkbox-label { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.app-check-tree__count { color: var(--text-muted, var(--text-secondary)); font-variant-numeric: tabular-nums; }

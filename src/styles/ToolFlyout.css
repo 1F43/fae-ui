@@ -1,0 +1,95 @@
+/** Controls keyboard focus, selection feedback, and disabled states for tool flyout. */
+
+.ui-tool-flyout {
+  --_radius: var(--tool-flyout-radius, var(--ui-control-radius));
+  --_arrow-size: var(--tool-flyout-arrow-size, calc(var(--ui-chevron-size, var(--tool-arrow-size)) + var(--indicator-width)));
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+.ui-tool-flyout:is([data-arrow-position='right'], [data-arrow-position='left']):dir(rtl) { flex-direction: row-reverse; }
+.ui-tool-flyout:is([data-arrow-position='top'], [data-arrow-position='bottom']) { flex-direction: column; }
+
+.ui-tool-flyout > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ui-control-height);
+  padding-inline: var(--ui-control-padding-x);
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--ui-control-border);
+  color: var(--text-primary);
+  background-color: var(--ui-control-surface);
+  font: inherit;
+  cursor: pointer;
+}
+.ui-tool-flyout:is([data-arrow-position='right'], [data-arrow-position='left']) > button:first-child {
+  border-radius: var(--_radius) 0 0 var(--_radius);
+}
+.ui-tool-flyout:is([data-arrow-position='right'], [data-arrow-position='left']) > button:last-child {
+  border-radius: 0 var(--_radius) var(--_radius) 0;
+}
+.ui-tool-flyout[data-arrow-position='right'] > .ui-tool-flyout__arrow { border-left: 0; }
+.ui-tool-flyout[data-arrow-position='left'] > .ui-tool-flyout__arrow { border-right: 0; }
+.ui-tool-flyout > .ui-tool-flyout__arrow { padding-inline: 0; }
+.ui-tool-flyout > .ui-tool-flyout__arrow > .app-dropdown-chevron {
+  --ui-chevron-size: var(--tool-flyout-chevron-size, var(--tool-chevron-size));
+}
+.ui-tool-flyout:is([data-arrow-position='right'], [data-arrow-position='left']) > .ui-tool-flyout__arrow {
+  inline-size: var(--tool-flyout-arrow-width, var(--_arrow-size));
+  flex: none;
+}
+.ui-tool-flyout:is([data-arrow-position='top'], [data-arrow-position='bottom']) > button:first-child {
+  border-radius: var(--_radius) var(--_radius) 0 0;
+}
+.ui-tool-flyout:is([data-arrow-position='top'], [data-arrow-position='bottom']) > button:last-child {
+  border-top: 0;
+  border-radius: 0 0 var(--_radius) var(--_radius);
+}
+.ui-tool-flyout:is([data-arrow-position='top'], [data-arrow-position='bottom']) > .ui-tool-flyout__arrow {
+  min-height: var(--tool-flyout-arrow-height, var(--_arrow-size));
+}
+
+.ui-tool-flyout > button {
+  --_hover-tint: var(--tool-flyout-hover);
+  --_pressed-tint: var(--tool-flyout-pressed);
+}
+.ui-tool-flyout > button:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.ui-tool-flyout > button:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+.ui-tool-flyout__action {
+  --_toggle-surface: var(--ui-control-surface);
+  --_toggle-fill: var(--tool-flyout-selected, var(--toggle-button-active-background, var(--ui-control-selected)));
+}
+.ui-tool-flyout > button[aria-pressed='true'] {
+  color: var(--tool-flyout-selected-text, var(--toggle-button-selected-text, var(--text-primary)));
+  background-color: var(--_toggle-background, var(--_toggle-fill));
+}
+.ui-tool-flyout > .ui-tool-flyout__arrow[aria-expanded='true'] {
+  --_open-tint: transparent;
+  background-color: var(--tool-flyout-selected, var(--toggle-button-active-background, var(--ui-control-selected)));
+  color: var(--tool-flyout-selected-text, var(--toggle-button-selected-text, var(--text-primary)));
+}
+.ui-tool-flyout > .ui-tool-flyout__action[data-icon] {
+  min-inline-size: var(--ui-control-height);
+  padding-inline: var(--card-gap);
+}
+.ui-tool-flyout__action > .ui-check-mark {
+  flex: none;
+  margin-inline-end: var(--card-gap);
+  stroke-dasharray: 1;
+}
+.ui-tool-flyout__action[aria-pressed='false'] > .ui-check-mark {
+  opacity: 0;
+  stroke-dashoffset: 1;
+}
+
+.ui-tool-menu {
+  --_selection-fill: var(--tool-menu-selected, var(--ui-control-selected));
+}
+.ui-tool-menu .app-context-menu-item:is([aria-current='true'], [aria-checked='true']) {
+  background-color: var(--_selection-fill);
+  color: var(--tool-menu-selected-text, var(--text-primary));
+}

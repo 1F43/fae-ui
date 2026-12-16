@@ -1,0 +1,12 @@
+/** Loads base, menu layout, and menu styles used by this entry point. */
+
+@import './base.css';
+@import './styles/MenuLayout.css';
+@import '@fae-suite/core/menu.css';
+@import './styles/TabActions.css';
+@import './styles/ApplicationTabControl.css';
+@import './styles/HorizontalOverflowScroller.css';
+@import './styles/ScrollArea.css';
+@import './styles/ContextMenu.css';
+@import './styles/Separator.css';
+@import './styles/Tooltip.css';

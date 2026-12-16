@@ -1,0 +1,41 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for card. */
+
+:is(.ui-card, .ui-section) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: var(--border-width) solid var(--card-border, var(--border-color));
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background: var(--card-surface, var(--surface-primary));
+  color: var(--text-primary);
+  box-shadow: var(--card-shadow, var(--surface-elevation, var(--shadow-medium)));
+}
+
+.ui-card {
+  --card-inset: var(--card-padding, var(--card-padding-compact, var(--card-gap)));
+  --card-state: transparent;
+  --card-selection: transparent;
+  position: relative;
+  padding: var(--card-inset);
+  background-image:
+    linear-gradient(var(--card-state), var(--card-state)),
+    linear-gradient(var(--card-selection), var(--card-selection));
+  overflow-wrap: anywhere;
+}
+.ui-card[data-selected] { --card-selection: var(--selection-highlight-bg); }
+.ui-card[data-interactive]:hover { --card-state: var(--interaction-hover-bg); }
+.ui-card[data-interactive]:has(.ui-card-action:active) {
+  --card-state: var(--interaction-pressed-bg);
+}
+.ui-card-action {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.ui-card-action:disabled, .ui-card-action[aria-disabled='true'] { pointer-events: none; }
+.ui-card-action:focus-visible { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.ui-card-content :is(a, button, input, select, textarea, summary, [tabindex]) { position: relative; z-index: 1; }
+

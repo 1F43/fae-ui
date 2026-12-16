@@ -1,0 +1,40 @@
+/** Controls surface appearance, positioning, and sizing for selection indicator. */
+
+:is(.app-tab-selector, .app-mode-toggle, .app-filter-chips, .ui-choice-toggle) {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.app-tab-selector, .ui-multi-toggle, .app-mode-toggle, .ui-choice-toggle) {
+  --_segment-border-width: var(--border-width);
+  --_segment-edge: calc(var(--_segment-inset) + var(--_segment-border-width));
+  --_segment-inner-radius: max(0px, calc(var(--_segment-track-radius) - var(--_segment-edge)));
+}
+
+.app-filter-chips {
+  --selection-indicator-radius: var(--corner-radius, var(--ui-control-radius));
+}
+
+:is(.app-tab-selector, .app-mode-toggle, .app-filter-chips, .ui-choice-toggle)[data-indicator]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--selection-indicator-width);
+  height: var(--selection-indicator-height);
+  translate: var(--selection-indicator-x) var(--selection-indicator-y);
+  border-radius: var(--selection-indicator-radius, var(--ui-control-radius));
+  background: var(--selection-indicator-fill, var(--ui-control-selected));
+  pointer-events: none;
+}
+
+:is(
+  .app-mode-toggle,
+  .ui-choice-toggle,
+  .app-tab-selector[data-appearance='segmented'][aria-orientation='horizontal']
+)[data-indicator]::before {
+  inset-block: var(--_segment-inset);
+  height: auto;
+  translate: var(--selection-indicator-x) 0;
+}

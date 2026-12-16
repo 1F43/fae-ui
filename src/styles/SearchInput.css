@@ -1,0 +1,111 @@
+/** Controls keyboard focus, hover feedback, and motion for search input. */
+
+:is(.app-search-input, .app-search-input-surface) {
+  --_search-input-surface: var(--field-surface, var(--surface-secondary, var(--ui-control-surface)));
+  --_search-input-edge: var(--field-border, var(--ui-control-border, var(--border-color)));
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--search-input-height, var(--ui-control-height));
+  border: var(--border-width) solid var(--_search-input-edge);
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  outline: 0;
+  background-color: var(--_search-input-surface);
+  box-shadow: var(--search-input-shadow, inset 0 var(--border-width) var(--border-width) color-mix(in srgb, var(--_search-input-edge) 60%, transparent));
+}
+.app-search-input {
+  color: var(--text-primary);
+  caret-color: var(--accent-color, auto);
+  padding: 0 var(--ui-control-padding-x);
+  font: var(--font-weight-regular) var(--font-size)/1 var(--font-family-base);
+}
+.app-search-input:focus-visible,
+.app-search-input-surface:has(> .app-search-input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--field-focus, var(--ui-control-focus));
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+:is(.app-search-input:focus, .app-search-input-surface:focus-within) {
+  background-color: var(
+    --search-input-focus-surface,
+    color-mix(in srgb, var(--_search-input-surface) 75%, var(--_search-input-edge))
+  );
+  box-shadow: var(
+    --search-input-focus-shadow,
+    inset 0 calc(var(--popup-padding) / 2) var(--popup-padding)
+      color-mix(in srgb, var(--_search-input-edge) 65%, transparent)
+  );
+}
+.app-search-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.app-search-input-container { position: relative; display: flex; align-items: center; width: 100%; min-width: 0; }
+.app-search-input-container > .app-search-input { min-width: 0; flex: 1 1 auto; }
+.app-search-input-container > .app-search-input--with-icon { padding-left: var(--search-input-icon-padding); }
+.app-search-input-surface > .app-search-input {
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.app-search-input-surface:hover:not(:focus-within):has(> .app-search-input:enabled) {
+  --_search-input-hover: var(--search-input-hover, var(--ui-control-hover, var(--interaction-hover-bg)));
+  background-image: linear-gradient(var(--_search-input-hover), var(--_search-input-hover));
+}
+.app-search-input-surface > .app-search-input::-webkit-search-cancel-button { display: none; }
+.app-search-input-surface > .app-search-input-clear[hidden] { display: none; }
+.app-search-input-surface > .app-search-input-clear {
+  --toolbar-button-width: calc(var(--search-input-height, var(--ui-control-height)) - 2 * var(--popup-padding));
+  --toolbar-button-height: var(--toolbar-button-width);
+  width: var(--toolbar-button-width);
+  block-size: var(--toolbar-button-height);
+  margin-inline-end: var(--popup-padding);
+}
+.app-search-input-surface > .app-search-input-clear:focus-visible { outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.app-search-input-clear > span { display: inline-flex; }
+.app-search-input-clear svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+.app-search-input-icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--ui-control-padding-x);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  translate: calc(-1 * var(--popup-padding)) 0;
+}
+.app-search-input-icon[data-visible] { opacity: 1; translate: 0 0; }
+.app-search-input-container:has(> .app-search-input:hover:enabled:not(:focus)) > .app-search-input-icon[data-visible] {
+  stroke: color-mix(in srgb, var(--text-secondary) 85%, var(--text-primary));
+}
+.app-search-input-container:focus-within .app-search-input-icon[data-visible] { stroke: var(--text-primary); }
+@media (forced-colors: active) {
+  .app-search-input:focus-visible,
+  .app-search-input-surface:has(> .app-search-input:focus-visible) {
+    outline: var(--border-width) solid Highlight;
+    outline-offset: calc(-1 * var(--focus-ring-offset-small));
+  }
+  .app-search-input-surface > .app-search-input:focus-visible { outline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-search-input-icon {
+    transition: opacity var(--motion-enter) var(--motion-easing),
+      translate var(--motion-enter) var(--motion-easing),
+      stroke var(--motion-fast) var(--motion-easing);
+  }
+  .app-search-input-clear:not([hidden]) {
+    animation: ui-search-clear-enter var(--motion-fast) var(--motion-easing);
+  }
+}
+@keyframes ui-search-clear-enter {
+  from { opacity: 0; }
+}

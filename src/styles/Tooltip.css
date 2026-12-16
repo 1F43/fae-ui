@@ -1,0 +1,79 @@
+/** Controls surface appearance, positioning, and spacing for tooltip. */
+
+.app-tooltip-content {
+  --_tooltip-surface: var(--tooltip-surface, var(--popover-surface, var(--surface-secondary)));
+  max-width: min(var(--tooltip-max-width), calc(100vw - 2 * var(--tooltip-edge-gap)));
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--popover-border, var(--border-color));
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background: var(--_tooltip-surface);
+  color: var(--text-primary);
+  box-shadow: var(--tooltip-shadow, var(--popover-shadow, var(--surface-elevation, var(--shadow-large))));
+  padding: var(--space-3) var(--space-5);
+  font: var(--font-weight-regular) calc(var(--font-size) - var(--font-step))/var(--line-height-control) var(--font-family-base);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.app-tooltip-content[data-variant='validation'] {
+  --_tooltip-surface: var(--validation-tooltip-surface, color-mix(in srgb,
+    var(--popover-surface, var(--surface-secondary)) 90%,
+    var(--validation-color, var(--danger-color, var(--text-secondary)))));
+}
+
+.app-tooltip-content:not(.app-tooltip-overflow-content)[data-side]::after {
+  position: absolute;
+  width: var(--tooltip-arrow-size);
+  height: var(--tooltip-arrow-size);
+  background: var(--_tooltip-surface);
+  border-right: var(--border-width) solid var(--popover-border, var(--border-color));
+  border-bottom: var(--border-width) solid var(--popover-border, var(--border-color));
+  content: '';
+}
+.app-tooltip-content:not(.app-tooltip-overflow-content)[data-side='top']::after {
+  left: 50%; bottom: calc(-1 * (var(--tooltip-arrow-size) / 2 + var(--border-width))); transform: translateX(-50%) rotate(45deg);
+}
+.app-tooltip-content:not(.app-tooltip-overflow-content)[data-side='bottom']::after {
+  left: 50%; top: calc(-1 * (var(--tooltip-arrow-size) / 2 + var(--border-width))); transform: translateX(-50%) rotate(225deg);
+}
+.app-tooltip-content:not(.app-tooltip-overflow-content)[data-side='left']::after {
+  right: calc(-1 * (var(--tooltip-arrow-size) / 2 + var(--border-width))); top: 50%; transform: translateY(-50%) rotate(-45deg);
+}
+.app-tooltip-content:not(.app-tooltip-overflow-content)[data-side='right']::after {
+  left: calc(-1 * (var(--tooltip-arrow-size) / 2 + var(--border-width))); top: 50%; transform: translateY(-50%) rotate(135deg);
+}
+
+.app-tooltip-arrow {
+  fill: var(--_tooltip-surface, var(--tooltip-surface, var(--popover-surface, var(--surface-secondary))));
+}
+
+.app-tooltip-overflow-content {
+  position: fixed;
+  z-index: var(--overlay-z-index, 1000);
+  box-sizing: border-box;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.app-tooltip-overflow-content::after {
+  position: absolute;
+  left: 50%;
+  width: var(--tooltip-overflow-arrow-size);
+  height: var(--tooltip-overflow-arrow-size);
+  border-right: var(--border-width) solid var(--popover-border, var(--border-color));
+  border-bottom: var(--border-width) solid var(--popover-border, var(--border-color));
+  background: var(--_tooltip-surface);
+  content: '';
+}
+
+.app-tooltip-overflow-content[data-side='top']::after {
+  bottom: calc(-1 * (var(--tooltip-overflow-arrow-size) / 2 + var(--border-width)));
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.app-tooltip-overflow-content[data-side='bottom']::after {
+  top: calc(-1 * (var(--tooltip-overflow-arrow-size) / 2 + var(--border-width)));
+  transform: translateX(-50%) rotate(225deg);
+}

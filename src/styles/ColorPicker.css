@@ -1,0 +1,95 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for color picker. */
+
+.app-color-picker-content {
+  display: grid;
+  gap: var(--color-picker-content-gap);
+  padding: var(--color-picker-content-padding);
+}
+
+.app-color-picker-scroll {
+  flex: 1 1 auto;
+}
+:is(.app-color-picker-trigger, .app-color-picker-popover) {
+  --color-picker-checkerboard: repeating-conic-gradient(
+    var(--surface-primary) 0% 25%,
+    var(--surface-tertiary, var(--surface-secondary)) 0% 50%
+  ) left top / var(--color-picker-check-size) var(--color-picker-check-size);
+  --_color-picker-edge: var(--color-picker-edge, color-mix(in srgb, var(--ui-control-border) 55%, var(--surface-secondary)));
+}
+.app-color-picker-trigger { width: var(--color-picker-height, var(--ui-control-height)); height: var(--color-picker-height, var(--ui-control-height)); background: var(--color-picker-value); flex-shrink: 0; padding: 0; border: 0; border-radius: var(--button-radius, var(--ui-control-radius-small)); cursor: pointer; }
+.app-color-picker-trigger[data-alpha]:not(.app-color-picker-trigger--custom) {
+  background: linear-gradient(var(--color-picker-value), var(--color-picker-value)),
+    var(--color-picker-checkerboard);
+}
+.app-color-picker-trigger--custom {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--surface-primary);
+  box-shadow: inset 0 0 0 var(--border-width) var(--_color-picker-edge);
+}
+.app-color-picker-trigger--custom:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset-small); }
+.app-color-picker-trigger:disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }
+.app-color-picker-backdrop { position: fixed; inset: 0; }
+.app-color-picker-popover {
+  position: fixed;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--color-picker-popover-surface, var(--popover-surface, var(--surface-secondary)));
+  border: var(--border-width) solid var(--color-picker-edge, var(--popover-border, var(--border-color)));
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  box-shadow: var(--color-picker-shadow, var(--popover-shadow, var(--surface-elevation, var(--shadow-large))));
+  color: var(--text-primary);
+}
+.app-color-picker-content { min-height: 0; overflow: auto; }
+.app-color-picker-opacity .ui-slider {
+  --slider-track-fill: linear-gradient(to right, transparent, var(--color-picker-opaque)),
+    var(--color-picker-checkerboard);
+  gap: 0 var(--card-gap);
+}
+.app-color-picker-opacity output::after { content: '%'; }
+.app-color-picker-saturation { position: relative; height: var(--color-picker-plane-height); border-radius: var(--button-radius, var(--ui-control-radius-small)); cursor: crosshair; touch-action: none; }
+.app-color-picker-saturation > span { position: absolute; width: var(--color-picker-marker-size); height: var(--color-picker-marker-size); box-sizing: border-box; border: var(--indicator-width) solid var(--color-picker-indicator, color-mix(in srgb, var(--text-primary) 75%, var(--surface-secondary))); border-radius: 50%; box-shadow: var(--shadow-sm); transform: translate(-50%,-50%); pointer-events: none; }
+.app-color-picker-palette { display: grid; grid-template-columns: repeat(6,1fr); gap: calc(var(--space-2) + var(--space-half)); }
+.app-color-picker-swatch { display: grid; place-items: center; height: var(--color-picker-swatch-height); padding: 0; border: 0; border-radius: var(--button-radius, var(--ui-control-radius-small)); outline-offset: var(--focus-ring-offset-small); cursor: pointer; }
+.app-color-picker-fields { display: grid; grid-template-columns: 1fr auto; gap: var(--card-gap); align-items: center; }
+.app-color-picker-fields input, .app-color-picker-apply { box-sizing: border-box; min-width: 0; height: var(--ui-control-height-compact); }
+.app-color-picker-fields .app-color-picker-value-input:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+.app-color-picker-swatch[aria-pressed='true'] { outline: var(--border-width) solid var(--color-picker-selected-edge, var(--_color-picker-edge)); }
+.app-color-picker-swatch > .ui-check-mark { color: var(--text-on-accent); filter: var(--color-picker-marker-shadow); }
+.app-color-picker-swatch[aria-pressed='false'] > .ui-check-mark { visibility: hidden; }
+.app-color-picker-swatch:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); }
+
+:is(.app-color-picker-trigger:not(.app-color-picker-trigger--custom), .app-color-picker-swatch) {
+  box-shadow: 0 0 0 var(--border-width) var(--_swatch-edge, transparent), inset 0 0 0 var(--indicator-width) var(--_swatch-pressed, transparent);
+}
+:is(.app-color-picker-trigger:not(.app-color-picker-trigger--custom), .app-color-picker-swatch):hover:enabled {
+  --_swatch-edge: var(--color-picker-hover-edge, color-mix(in srgb, var(--accent-color) 38%, var(--ui-control-border)));
+}
+:is(.app-color-picker-trigger:not(.app-color-picker-trigger--custom), .app-color-picker-swatch):active:enabled {
+  --_swatch-pressed: var(--color-picker-pressed-edge, var(--_color-picker-edge));
+}
+.app-color-picker-saturation:is(:hover, :focus-visible):not([aria-disabled='true']) > span {
+  box-shadow: 0 0 0 var(--indicator-width-strong) color-mix(in srgb, var(--color-picker-indicator, var(--text-primary)) 25%, transparent),
+    var(--shadow-sm);
+}
+.app-color-picker-saturation:active:not([aria-disabled='true']) > span {
+  box-shadow: 0 0 0 var(--indicator-width-strong) color-mix(in srgb, var(--color-picker-indicator, var(--text-primary)) 40%, transparent),
+    var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.app-color-picker-trigger:not(.app-color-picker-trigger--custom), .app-color-picker-swatch),
+  .app-color-picker-saturation > span { transition: box-shadow var(--motion-fast) var(--motion-easing); }
+  .app-color-picker-swatch[aria-pressed='true'] > .ui-check-mark {
+    animation: ui-enter var(--motion-fast) var(--motion-easing) both;
+    --ui-enter-offset-y: 0px;
+  }
+}

@@ -1,0 +1,37 @@
+/** Controls layout, text sizing, and surface appearance for menu details. */
+
+.app-context-menu-submenu-arrow {
+  margin-left: var(--panel-padding);
+  color: var(--text-secondary);
+  font-size: calc(var(--font-size) - var(--font-step));
+}
+
+.app-context-menu-color-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-3) + var(--space-half));
+  padding: var(--space-3) var(--space-6);
+}
+
+.app-context-menu-color-row .app-color-picker-swatch {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: var(--round-radius);
+  outline-offset: var(--focus-ring-offset-small);
+  cursor: var(--ui-cursor-pointer, pointer);
+}
+
+.app-context-menu-unlink {
+  margin-left: var(--space-1);
+  padding: var(--space-half) calc(var(--space-2) + var(--space-half));
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: calc(var(--font-size) - (2 * var(--font-step)));
+  letter-spacing: var(--spinner-edge-softness);
+  cursor: var(--ui-cursor-pointer, pointer);
+}
+

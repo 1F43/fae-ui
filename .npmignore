@@ -1,0 +1,6 @@
+# Lists files omitted from the published package.
+
+src/**/__tests__/
+src/**/*.test.ts
+src/**/*.test.tsx
+src/test/

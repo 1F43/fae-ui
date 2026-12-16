@@ -1,0 +1,70 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for toolbar button. */
+
+:where([role='toolbar'], .ui-filter-toolbar) {
+  --ui-control-height: var(--control-height);
+  --overflow-arrow-height: var(--toolbar-item-height, auto);
+  --control-height: var(--toolbar-item-height, var(--editor-height));
+  --surface-icon-button-size: var(--ui-control-height);
+  --square-add-button-size: var(--ui-control-height);
+}
+
+.app-toolbar-button {
+  --toolbar-button-active-background: var(--toggle-button-active-background, var(--ui-control-selected));
+  min-width: var(--toolbar-button-width, var(--ui-control-height));
+  width: max-content;
+  height: var(--toolbar-button-height, var(--toolbar-item-height, var(--ui-control-height)));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+.app-toolbar-button:hover:enabled { color: var(--text-primary); }
+.app-toolbar-button[aria-pressed='true'],
+.app-toolbar-button.is-open {
+  background-color: var(--toolbar-button-active-background);
+  color: var(--toggle-button-selected-text, var(--text-primary));
+}
+.app-toolbar-button:focus-visible,
+.app-hamburger-button:focus-visible { outline: var(--focus-ring-width) dashed var(--focus-ring, var(--text-secondary)); outline-offset: var(--focus-ring-offset-small); }
+.app-toolbar-button:not(:has(> *)) { padding-inline: var(--ui-control-padding-x); }
+.app-toolbar-button > svg:where(:not(.app-dropdown-chevron)) { width: var(--icon-size); height: var(--icon-size); }
+.app-toolbar-button.ui-icon-button {
+  width: var(--toolbar-button-width, var(--toolbar-item-height, var(--ui-control-height)));
+  --square-add-button-icon-size: var(--icon-size);
+  color: var(--text-primary);
+}
+.app-toolbar-button.ui-icon-button:not(.app-toggle-button) {
+  background-color: transparent;
+  border-color: transparent;
+}
+.app-toolbar-button.ui-icon-button[aria-pressed='true']:enabled:not(.app-toggle-button) {
+  color: var(--toggle-button-selected-text, var(--text-primary));
+}
+.app-toolbar-button.ui-icon-button:focus-visible {
+  outline-color: var(--ui-control-focus);
+}
+.app-toolbar-button.ui-icon-button:disabled { opacity: var(--disabled-opacity); }
+.app-toolbar-button.ui-play-button {
+  width: var(--toolbar-button-width, var(--toolbar-item-height, var(--ui-control-height)));
+  border: var(--border-width) solid var(--ui-control-border);
+  background-color: var(--ui-control-surface);
+}
+.app-toolbar-button.app-toggle-button {
+  --_toggle-surface: var(--toggle-button-surface, var(--ui-control-surface));
+  --_toggle-fill: var(--toolbar-button-active-background);
+  border: var(--border-width) solid var(--toggle-button-border, var(--ui-control-border));
+  background-color: var(--_toggle-surface);
+}
+.app-toolbar-button.app-toggle-button[aria-pressed='true'] {
+  background-color: var(--_toggle-background, var(--_toggle-fill));
+  color: var(--toggle-button-selected-text, var(--text-primary));
+}
+

@@ -1,0 +1,90 @@
+/** Controls overflow, surface appearance, and spacing for application tab side. */
+
+.application-tab-control:is([data-placement='start'], [data-placement='end']) > .application-tab-control__overflow {
+  inline-size: var(--application-tab-side-width);
+  max-inline-size: 45%;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) > .application-tab-control__overflow > .ui-horizontal-overflow-scroller__viewport {
+  overflow: hidden auto;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__strip {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 100%;
+  padding: var(--application-tab-side-inset, var(--panel-padding));
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab {
+  justify-content: space-between;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab[data-tab-group]:not(.is-selected) {
+  background-color: transparent;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__strip > .application-tab-control__group-slot {
+  align-self: stretch;
+  margin-block-start: calc(var(--card-gap) / 2);
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__strip > .application-tab-control__group-slot:first-child {
+  margin-block-start: 0;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__strip > .application-tab-control__group-slot .application-tab-control__group {
+  max-inline-size: 100%;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']) .application-tab-control__strip > :last-child:not(.application-tab-control__tab, .application-tab-control__group-slot) {
+  align-self: center;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']):not([data-appearance='attached'], [data-appearance='browser'], [data-appearance='islands']) {
+  gap: var(--card-gap);
+}
+.application-tab-control:is([data-appearance='attached'], [data-appearance='browser'])[data-placement='start'] .application-tab-control__strip {
+  padding-inline-end: 0;
+}
+.application-tab-control:is([data-appearance='attached'], [data-appearance='browser'])[data-placement='end'] .application-tab-control__strip {
+  padding-inline-start: 0;
+}
+
+.application-tab-control:is([data-placement='start'], [data-placement='end']):is([data-appearance='underline'], [data-appearance='islands']) {
+  --_side-indicator-width: var(--application-tab-side-indicator-width, calc(var(--card-gap) / 2));
+}
+.application-tab-control[data-appearance='underline']:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab::after {
+  inset: 0;
+  block-size: auto;
+  border: 0;
+  border-inline-start: var(--_side-indicator-width) solid var(--_tab-indicator);
+  border-radius: inherit;
+  scale: 1 .91;
+}
+.application-tab-control[data-appearance='underline'][data-placement='end'] .application-tab-control__tab::after {
+  border-inline-start: 0;
+  border-inline-end: var(--_side-indicator-width) solid var(--_tab-indicator);
+}
+.application-tab-control[data-appearance='islands']:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab::after {
+  inset-block: calc(var(--card-gap) / 2);
+  inset-inline: 0 auto;
+  inline-size: var(--_side-indicator-width);
+  block-size: auto;
+  border: 0;
+  border-radius: min(var(--_side-indicator-width), var(--_tab-radius));
+  background: var(--_tab-indicator);
+  scale: 1 .91;
+}
+.application-tab-control[data-appearance='islands']:is([data-placement='start'], [data-placement='end']) .application-tab-control__group-slot {
+  background-color: transparent;
+}
+.application-tab-control[data-appearance='islands']:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab[data-tab-group]:not(.is-selected)::after {
+  inset-block: calc(0px - var(--_island-gap)) 0;
+  inline-size: var(--application-tab-group-indicator-width, var(--indicator-width));
+  border-radius: 0;
+  background: var(--_island-fill);
+  scale: none;
+}
+.application-tab-control[data-appearance='islands']:is([data-placement='start'], [data-placement='end']) .application-tab-control__tab[data-group-end]:not(.is-selected)::after {
+  border-end-start-radius: var(--_island-radius);
+  border-end-end-radius: var(--_island-radius);
+}
+.application-tab-control[data-appearance='islands'][data-placement='end'] .application-tab-control__tab::after {
+  inset-inline: auto 0;
+}
+.application-tab-control:is([data-placement='start'], [data-placement='end']):is([data-appearance='underline'], [data-appearance='islands']) .application-tab-control__tab.is-selected::after {
+  display: block;
+  scale: 1;
+}

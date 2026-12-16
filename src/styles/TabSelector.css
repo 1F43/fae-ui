@@ -1,0 +1,121 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for tab selector. */
+
+.app-tab-selector-overflow { display: inline-flex; width: max-content; max-width: 100%; min-width: 0; flex: 0 1 auto; align-self: flex-start; }
+.ui-tabs[data-orientation='horizontal'] > .app-tab-selector-overflow {
+  flex: none;
+  min-block-size: var(--ui-control-height);
+}
+.app-tab-selector-overflow > .ui-horizontal-overflow-scroller__viewport { width: auto; max-width: 100%; }
+:is(.app-tab-selector, .ui-multi-toggle) {
+  --_segment-inset: var(--tab-selector-inset, var(--segment-inset));
+  --_segment-track-radius: var(--tab-selector-radius, var(--corner-radius, var(--ui-control-radius)));
+  --_segment-button-radius: var(--tab-selector-button-radius, var(--_segment-inner-radius));
+  --selection-indicator-radius: var(--_segment-button-radius);
+  display: inline-flex;
+  box-sizing: border-box;
+  height: auto;
+  min-height: var(--ui-control-height);
+  gap: var(--tab-selector-gap, calc(var(--card-gap) / 2));
+  padding: var(--_segment-inset);
+  border: var(--_segment-border-width) solid var(--tab-selector-border, var(--ui-control-border));
+  border-radius: var(--_segment-track-radius);
+  background: var(--tab-selector-surface, var(--ui-control-surface));
+}
+.app-tab-selector {
+  --selection-indicator-fill: var(--tab-selector-selected, var(--ui-control-selected));
+  width: max-content;
+  min-width: 100%;
+}
+.ui-multi-toggle {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+:is(.app-tab-selector, .ui-multi-toggle) > button {
+  flex: 0 0 auto;
+  align-self: center;
+  min-width: max-content;
+  min-height: var(--tab-selector-button-height, calc(var(--ui-control-height) - 2 * var(--_segment-edge)));
+  border: 0;
+  border-radius: var(--_segment-button-radius);
+  padding-inline: var(--tab-selector-button-padding, var(--ui-control-padding-x));
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: var(--ui-control-font-weight) var(--font-size)/1 var(--font-family-base);
+}
+:is(.app-tab-selector, .ui-multi-toggle) > button:hover:enabled {
+  color: var(--text-primary);
+}
+:is(.app-tab-selector, .ui-multi-toggle) > button:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+.app-tab-selector > button[aria-selected='true'] {
+  --_hover-tint: var(--tab-selector-selected-hover);
+  --_pressed-tint: var(--tab-selector-pressed);
+  background-color: var(--tab-selector-button-fill, var(--tab-selector-selected, var(--ui-control-selected)));
+  color: var(--tab-selector-selected-text, var(--text-primary));
+}
+.app-tab-selector[data-indicator] { --tab-selector-button-fill: transparent; }
+.app-tab-selector[data-appearance='segmented']:not([aria-orientation='vertical']) > button {
+  flex-grow: 1;
+}
+.ui-multi-toggle > button {
+  flex: 1 1 0;
+  --_toggle-surface: transparent;
+  --_toggle-fill: var(--multi-toggle-color, var(--multi-toggle-selected, var(--ui-control-selected)));
+}
+.ui-multi-toggle > button[aria-pressed='true'] {
+  background-color: var(--_toggle-background, var(--_toggle-fill));
+  color: var(--multi-toggle-selected-text, var(--text-primary));
+}
+
+.ui-tabs { display: flex; flex-direction: column; min-inline-size: 0; gap: var(--card-gap); }
+.ui-tabs[data-orientation='vertical'] { flex-direction: row; align-items: flex-start; }
+.ui-tab-selector__panels { flex: 1 1 auto; min-inline-size: 0; padding-block: var(--card-gap); }
+.ui-tab-selector__panel:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+[data-orientation='vertical'] > .app-tab-selector-overflow .app-tab-selector,
+.app-tab-selector-overflow[data-orientation='vertical'] .app-tab-selector { flex-direction: column; align-items: stretch; }
+.app-tab-selector[aria-orientation='vertical'] > button { align-self: stretch; text-align: start; }
+.app-tab-selector[data-appearance='line'] {
+  --_tab-line-size: var(--tab-selector-line-size, var(--indicator-width));
+  --_segment-button-radius: var(--tab-selector-button-radius, var(--corner-radius, var(--ui-control-radius)));
+  --selection-indicator-fill: var(--tab-selector-selected-text, var(--accent-color));
+  --selection-indicator-radius: min(var(--_tab-line-size), var(--tab-selector-radius, var(--corner-radius)));
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 calc(-1 * var(--border-width)) var(--tab-selector-border, var(--ui-control-border));
+}
+.app-tab-selector[data-appearance='line'] > button {
+  box-sizing: border-box;
+  align-self: stretch;
+  border-block-end: var(--_tab-line-size) solid transparent;
+}
+.app-tab-selector[data-appearance='line'] > button[aria-selected='true'] { background: transparent; }
+.app-tab-selector[data-appearance='line']:not([data-indicator]) > button[aria-selected='true'] { border-color: var(--selection-indicator-fill); }
+.app-tab-selector[data-appearance='line'][data-indicator]::before {
+  z-index: 1;
+  top: auto;
+  bottom: 0;
+  height: var(--_tab-line-size);
+  translate: var(--selection-indicator-x) 0;
+}
+.app-tab-selector[data-appearance='line'][aria-orientation='vertical'] {
+  box-shadow: none;
+  border-inline-end: var(--border-width) solid var(--tab-selector-border, var(--ui-control-border));
+}
+.app-tab-selector[data-appearance='line'][aria-orientation='vertical'] > button {
+  border-block-end: 0;
+  border-inline-end: var(--_tab-line-size) solid transparent;
+}
+.app-tab-selector[data-appearance='line'][aria-orientation='vertical'][data-indicator]::before {
+  inset: 0 0 auto auto;
+  inset-inline: auto 0;
+  width: var(--_tab-line-size);
+  height: var(--selection-indicator-height);
+  translate: 0 var(--selection-indicator-y);
+}
+.app-tab-selector > button:disabled { color: var(--text-disabled, var(--text-secondary)); cursor: not-allowed; }

@@ -1,0 +1,47 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for mode toggle. */
+
+.app-mode-toggle {
+  --_segment-inset: var(--mode-toggle-inset, var(--segment-inset));
+  --_segment-track-radius: var(--corner-radius, var(--ui-control-radius));
+  --selection-indicator-radius: var(--mode-toggle-button-radius, var(--_segment-inner-radius));
+  --selection-indicator-fill: var(--mode-toggle-selected, var(--ui-control-selected));
+  display: inline-flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  height: var(--mode-toggle-height, var(--ui-control-height));
+  padding: var(--_segment-inset);
+  gap: var(--mode-toggle-gap, var(--space-1));
+  border: var(--_segment-border-width) solid var(--ui-control-border);
+  border-radius: var(--_segment-track-radius);
+  background: var(--ui-control-surface);
+}
+
+.app-mode-toggle > button {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: var(--selection-indicator-radius);
+  background-color: transparent;
+  color: var(--text-secondary);
+  padding: 0 var(--ui-control-padding-x);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  font: var(--ui-control-font-weight) var(--font-size)/1 var(--font-family-base);
+}
+
+.app-mode-toggle > button:hover:enabled { color: var(--text-primary); }
+.app-mode-toggle > button[aria-pressed='true'] {
+  --_hover-tint: var(--mode-toggle-selected-hover);
+  --_pressed-tint: var(--mode-toggle-selected-pressed);
+  color: var(--mode-toggle-selected-text, var(--text-primary));
+  background-color: var(--mode-toggle-button-fill, var(--selection-indicator-fill));
+}
+.app-mode-toggle[data-indicator] { --mode-toggle-button-fill: transparent; }
+.app-mode-toggle > button:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}

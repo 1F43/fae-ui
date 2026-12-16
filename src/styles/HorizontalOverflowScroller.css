@@ -1,0 +1,53 @@
+/** Controls hover feedback, overflow, and layout for horizontal overflow scroller. */
+
+@import '@fae-suite/core/scroll.css';
+
+.ui-horizontal-overflow-scroller {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 0%;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: var(--overflow-radius, inherit);
+}
+
+.ui-horizontal-overflow-scroller__viewport {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.ui-horizontal-overflow-scroller__content {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+  align-items: stretch;
+}
+
+.ui-horizontal-overflow-scroller > .ui-horizontal-overflow-scroller__button {
+  color: var(--text-secondary);
+}
+.ui-horizontal-overflow-scroller > .ui-horizontal-overflow-scroller__button:is(:hover, :active):enabled {
+  color: var(--text-primary);
+}
+
+.ui-horizontal-overflow-scroller--overlay-arrows > .ui-horizontal-overflow-scroller__viewport {
+  overscroll-behavior-inline: contain;
+  scroll-behavior: auto;
+}
+.ui-horizontal-overflow-scroller--overlay-arrows > .ui-horizontal-overflow-scroller__button {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  height: var(--overflow-arrow-height, auto);
+  max-height: 100%;
+  margin-block: auto;
+}
+.ui-horizontal-overflow-scroller--overlay-arrows > .ui-horizontal-overflow-scroller__button--start { inset-inline-start: 0; }
+.ui-horizontal-overflow-scroller--overlay-arrows > .ui-horizontal-overflow-scroller__button--end { inset-inline-end: 0; }

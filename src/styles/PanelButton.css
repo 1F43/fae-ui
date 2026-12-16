@@ -1,0 +1,3 @@
+/** Controls surface appearance, spacing, and colors for panel button. */
+
+.panel-button { min-height: var(--ui-control-height-compact); border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius, var(--ui-control-radius)); background-color: var(--surface-secondary); color: var(--text-primary); padding: 0 var(--ui-control-padding-x); cursor: pointer; font: var(--ui-control-font-weight) var(--font-size)/1 var(--font-family-base); }

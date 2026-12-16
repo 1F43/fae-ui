@@ -1,0 +1,7 @@
+/** Loads base, horizontal overflow scroller, and tab selector styles used by this entry point. */
+
+@import './base.css';
+@import './styles/HorizontalOverflowScroller.css';
+@import './styles/TabSelector.css';
+@import './styles/SelectionIndicator.css';
+@import './styles/ScrollArea.css';

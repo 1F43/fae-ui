@@ -1,0 +1,93 @@
+/** Controls keyboard focus, hover feedback, and disabled states for navigation items. */
+
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rail-item-gap, var(--card-gap));
+  min-width: 0;
+  width: 100%;
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-navigation-item-spacing);
+  min-height: var(--ui-control-height);
+  padding-inline: var(--ui-navigation-item-spacing);
+  border: 0;
+  text-align: start;
+  text-decoration: none;
+  border-radius: var(--rail-item-radius, var(--button-radius));
+  font: inherit;
+  cursor: pointer;
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--ui-navigation-icon-size);
+  block-size: var(--ui-navigation-icon-size);
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-icon :is(svg, img) {
+  min-inline-size: var(--ui-navigation-icon-size);
+  max-inline-size: var(--ui-navigation-icon-size);
+  min-block-size: var(--ui-navigation-icon-size);
+  max-block-size: var(--ui-navigation-icon-size);
+  object-fit: contain;
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-label {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:where(:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-item) {
+  color: var(--text-secondary);
+  background-color: transparent;
+}
+:where(:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-item-active) {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--rail-selected, var(--ui-navigation-selected));
+  color: var(--rail-selected-text, var(--text-primary));
+}
+:where(:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-item-active)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border-inline-start: var(--rail-selected-indicator-width, calc(var(--card-gap) / 2)) solid
+    var(--rail-selected-indicator, var(--accent-color));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(:is(.ui-hamburger-menu, .ui-sidebar-navigation) .nav-item-active[data-selection-motion])::before {
+    animation: ui-selection-enter var(--motion-slide) var(--motion-easing) backwards;
+  }
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item):focus-visible:not(:disabled, [aria-disabled='true']) {
+  outline: none;
+  text-decoration: none;
+  color: var(--rail-focus-text, var(--accent-color));
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item):focus-visible:not(:disabled, [aria-disabled='true']):not(:active) {
+  --ui-interaction-tint: var(--rail-focus, var(--_hover-tint, var(--ui-control-hover, var(--interaction-hover-bg))));
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item-active):is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+  background-color: var(--rail-selected-hover, var(--rail-selected, var(--ui-navigation-selected)));
+}
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item-active):active:not(:disabled, [aria-disabled='true']) {
+  background-color: var(--rail-selected-pressed, var(--rail-selected, var(--ui-navigation-selected)));
+}
+@media (forced-colors: active) {
+  :is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item):focus-visible:not(:disabled, [aria-disabled='true']) { outline: var(--focus-ring-width) dashed Highlight; }
+}
+
+:is(.ui-hamburger-menu, .ui-sidebar-navigation) :where(.nav-item):is(:disabled, [aria-disabled='true']) {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+.ui-navigation-empty {
+  margin: var(--card-gap) 0 0;
+  color: var(--text-secondary);
+}
+.nav-badge { margin-inline-start: auto; }

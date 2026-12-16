@@ -1,0 +1,19 @@
+/** Controls keyboard focus, hover feedback, and layout for checkbox. */
+
+.custom-checkbox-container { display: flex; align-items: center; gap: var(--space-4); color: var(--text-primary); cursor: pointer; font: var(--font-weight-regular) var(--font-size)/var(--line-height-compact) var(--font-family-base); }
+.custom-checkbox-container.disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }
+.checkbox-control { position: relative; display: inline-flex; flex: 0 0 auto; }
+.checkbox-input { position: absolute; width: var(--visually-hidden-size); height: var(--visually-hidden-size); opacity: 0; }
+.checkbox-visual { --_checkbox-selected: var(--checkbox-selected-background, var(--accent-color)); box-sizing: border-box; display: grid; width: var(--icon-size-xl); height: var(--icon-size-xl); place-items: center; border: var(--border-width) solid var(--border-color); border-radius: var(--button-radius, var(--ui-control-radius-small)); background: var(--surface-primary); color: var(--checkbox-mark-color, var(--text-on-accent)); }
+.custom-checkbox-container:hover:not(.disabled) .checkbox-visual { border-color: var(--border-color); background: var(--hover-background); }
+.custom-checkbox-container:active:not(.disabled) .checkbox-visual { background: var(--pressed-background); }
+.checkbox-input:focus-visible + .checkbox-visual { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.checkbox-input:checked + .checkbox-visual,
+.checkbox-input:indeterminate + .checkbox-visual { border-color: var(--border-color); background: var(--_checkbox-selected); }
+.custom-checkbox-container:hover:not(.disabled) :is(.checkbox-input:checked, .checkbox-input:indeterminate) + .checkbox-visual { background: color-mix(in srgb, var(--_checkbox-selected) 92%, var(--text-primary)); border-color: var(--border-color); }
+.custom-checkbox-container:active:not(.disabled) :is(.checkbox-input:checked, .checkbox-input:indeterminate) + .checkbox-visual { background: color-mix(in srgb, var(--_checkbox-selected) 80%, var(--border-color)); }
+.ui-check-mark { display: block; width: var(--icon-size); height: var(--icon-size); stroke: currentColor; stroke-width: var(--icon-stroke-bold); }
+.checkbox-visual path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.checkbox-input:checked:not(:indeterminate) + .checkbox-visual [data-mark='check'],
+.checkbox-input:indeterminate + .checkbox-visual [data-mark='mixed'] { stroke-dashoffset: 0; opacity: 1; }
+.checkbox-label { min-width: 0; }

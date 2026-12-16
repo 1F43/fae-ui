@@ -1,0 +1,81 @@
+/** Controls motion, reduced motion, and surface appearance for slim loader. */
+
+.slim-loader {
+  --_loader-size: var(--slim-loader-dot-size);
+  --_loader-middle: var(--slim-loader-color, var(--accent-color, currentColor));
+  --_loader-first: color-mix(in srgb, var(--_loader-middle) 70%, var(--slim-loader-tint));
+  --_loader-last: color-mix(in srgb, var(--_loader-middle) 76%, var(--slim-loader-shade));
+  --_loader-cycle: calc(var(--slim-loader-duration) * var(--motion-scale));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-1) + var(--space-half));
+  min-width: calc(var(--_loader-size) * 5);
+  min-height: calc(var(--_loader-size) * 2.5);
+  vertical-align: middle;
+}
+
+.slim-loader__dot {
+  width: var(--_loader-size);
+  height: var(--_loader-size);
+  border-radius: var(--round-radius);
+  transform: translateY(0) scale(1);
+  opacity: var(--slim-loader-min-opacity);
+}
+
+.slim-loader__dot:nth-child(1) {
+  background: var(--slim-loader-dot-1-color, var(--_loader-first));
+  animation: slim-loader-left var(--_loader-cycle) ease-in-out infinite;
+}
+
+.slim-loader__dot:nth-child(2) {
+  background: var(--slim-loader-dot-2-color, var(--_loader-middle));
+  animation: slim-loader-middle var(--_loader-cycle) ease-in-out infinite;
+}
+
+.slim-loader__dot:nth-child(3) {
+  background: var(--slim-loader-dot-3-color, var(--_loader-last));
+  animation: slim-loader-right var(--_loader-cycle) ease-in-out infinite;
+}
+
+@keyframes slim-loader-left {
+  /* One peak spans the loop boundary, so the return endpoint also starts
+     the next left-to-right pass without a second jump. */
+  0%, 100% {
+    transform: translateY(calc(var(--_loader-size) * -0.9)) scale(1.08);
+    opacity: 1;
+  }
+  10%, 90% {
+    transform: translateY(0) scale(1);
+    opacity: var(--slim-loader-min-opacity);
+  }
+}
+
+@keyframes slim-loader-middle {
+  0%, 15%, 35%, 65%, 85%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: var(--slim-loader-min-opacity);
+  }
+  25%, 75% {
+    transform: translateY(calc(var(--_loader-size) * -0.9)) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes slim-loader-right {
+  0%, 40%, 60%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: var(--slim-loader-min-opacity);
+  }
+  50% {
+    transform: translateY(calc(var(--_loader-size) * -0.9)) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slim-loader > .slim-loader__dot {
+    animation: none;
+    opacity: 1;
+  }
+}

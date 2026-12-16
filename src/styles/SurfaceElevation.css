@@ -1,0 +1,5 @@
+/** Controls surface appearance for surface elevation. */
+
+.ui-surface-elevation[data-elevation='flat'] { box-shadow: none; }
+.ui-surface-elevation[data-elevation='raised'] { box-shadow: var(--shadow-sm); }
+.ui-surface-elevation[data-elevation='floating'] { box-shadow: var(--shadow-medium); }

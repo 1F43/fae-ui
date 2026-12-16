@@ -1,0 +1,60 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for compact tool flyout. */
+
+.ui-compact-flyout {
+  --_row: var(--tool-row-height, var(--toolbar-control-height, var(--ui-control-height)));
+  --_size: var(--tool-button-height, calc(var(--_row) - 2 * var(--border-width)));
+  --_width: var(--tool-button-width, calc(var(--_size) - var(--border-width)));
+  --_radius: var(--tool-flyout-radius, var(--corner-radius, var(--ui-control-radius)));
+  --_edge: minmax(var(--tool-flyout-arrow-width, calc(var(--card-gap) - var(--border-width))), 1fr);
+  display: grid;
+  grid-template-columns: var(--_edge) var(--_width) var(--_edge);
+  align-items: center;
+  height: var(--_row);
+  direction: ltr;
+}
+.ui-compact-flyout > .app-toolbar-button {
+  --toolbar-button-height: var(--_size);
+  --toolbar-button-width: var(--_width);
+  width: var(--_width);
+  border-radius: var(--_radius);
+}
+.ui-compact-flyout > .ui-tool-flyout__action { grid-area: 1 / 2; }
+.ui-compact-flyout > .ui-tool-flyout__arrow {
+  --ui-chevron-size: var(--tool-flyout-chevron-size, calc(var(--toolbar-item-height, var(--_size)) / 2));
+  grid-area: 1 / 3;
+  width: 100%;
+  min-width: 0;
+  border-radius: 0 var(--_radius) var(--_radius) 0;
+  opacity: 0;
+}
+.ui-compact-flyout[data-arrow-position='left'] > .ui-tool-flyout__arrow {
+  grid-column: 1;
+  border-radius: var(--_radius) 0 0 var(--_radius);
+}
+.ui-compact-flyout > .ui-tool-flyout__arrow > .app-dropdown-chevron {
+  max-width: none;
+  pointer-events: none;
+  scale: .8 1;
+}
+.ui-compact-flyout:is(:hover, :focus-within, [data-open]) > .ui-tool-flyout__arrow {
+  opacity: 1;
+}
+.ui-compact-flyout[data-open][data-arrow-position='right'] > .ui-tool-flyout__action[aria-pressed='true'] {
+  border-radius: var(--_radius) 0 0 var(--_radius);
+}
+.ui-compact-flyout[data-open][data-arrow-position='left'] > .ui-tool-flyout__action[aria-pressed='true'] {
+  border-radius: 0 var(--_radius) var(--_radius) 0;
+}
+.ui-compact-flyout > .ui-tool-flyout__action[aria-pressed='true'],
+.ui-compact-flyout > .ui-tool-flyout__arrow[aria-expanded='true'] {
+  --_hover-tint: transparent;
+  --_open-tint: transparent;
+  background-color: var(--tool-flyout-selected, var(--toolbar-button-active-background));
+  color: var(--tool-flyout-selected-text, var(--text-on-accent, var(--text-primary)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-compact-flyout > .app-toolbar-button {
+    transition: var(--_surface-transition), opacity var(--motion-enter) var(--motion-easing),
+      border-radius var(--motion-fast) var(--motion-easing);
+  }
+}

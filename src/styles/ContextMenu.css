@@ -1,0 +1,23 @@
+/** Controls selection feedback, disabled states, and overflow for context menu. */
+
+.app-context-menu { box-sizing: border-box; min-width: min(var(--context-menu-min-width), calc(100vw - (2 * var(--overlay-edge-gap)))); overflow: hidden; border: var(--border-width) solid var(--popover-border, var(--border-color)); border-radius: var(--corner-radius, var(--ui-control-radius)); background: var(--popover-surface, var(--surface-secondary)); color: var(--text-primary); box-shadow: var(--popover-shadow, var(--surface-elevation, var(--shadow-medium))); padding: var(--popup-padding); font: var(--font-weight-regular) var(--font-size)/var(--line-height-compact) var(--font-family-base); }
+.app-context-menu[data-anchored] { --anchored-menu-gap: var(--ui-popup-gap, var(--card-gap)); }
+.ui-context-menu-scroll { --_scroll-edge-padding: var(--popup-padding); position: relative; min-height: 0; }
+.app-context-menu-item { box-sizing: border-box; display: flex; width: 100%; min-height: var(--ui-control-height-compact); align-items: center; justify-content: space-between; gap: var(--space-6); border: 0; border-radius: var(--button-radius, var(--ui-control-radius-small)); background-color: transparent; color: inherit; padding: var(--popup-padding) var(--ui-control-padding-x); cursor: pointer; text-align: left; font: inherit; }
+.app-context-menu-item.is-danger { color: var(--danger-color); }
+.app-context-menu-item:disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }
+.app-context-menu-item__content { display: flex; min-width: 0; align-items: center; gap: var(--panel-padding); }
+.app-context-menu-item__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-context-menu-icon { display: inline-flex; flex: none; min-width: var(--icon-size); align-items: center; justify-content: center; }
+.app-context-menu-icon > .ui-check-mark { color: var(--toggle-button-selected-text, var(--text-primary)); }
+.app-context-menu-item[aria-checked='true']:has(:where(.app-context-menu-icon > :not(.ui-check-mark))) {
+  color: var(--toggle-button-selected-text, var(--text-primary));
+  background-color: var(--toggle-button-active-background, var(--ui-control-selected));
+}
+.app-context-menu-separator {
+  --separator-width: auto;
+  margin-inline: var(--popup-padding);
+  margin-block: max(0px, calc(var(--popup-padding) - var(--popup-item-gap)));
+  background: var(--separator-color, var(--popover-border, var(--border-color)));
+}
+.app-context-menu-header { color: var(--text-secondary); padding: var(--space-3) var(--panel-padding) calc(var(--space-1) + var(--space-half)); font-weight: var(--font-weight-semibold); }

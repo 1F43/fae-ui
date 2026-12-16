@@ -1,0 +1,39 @@
+/** Controls hover feedback, overflow, and layout for dialog. */
+
+.app-dialog-backdrop { position: fixed; inset: 0; z-index: var(--dialog-backdrop-z-index); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: min(var(--space-12), 4vmin); background: var(--dialog-overlay-bg); }
+.app-dialog-panel { display: flex; width: min(var(--dialog-width), 100%); max-height: calc(100dvh - 2 * var(--dialog-edge-gap)); flex-direction: column; overflow: hidden; border: var(--border-width) solid var(--surface-border, var(--border-color)); border-radius: var(--dialog-radius, var(--corner-radius)); background: var(--panel, var(--surface-elevated)); box-shadow: var(--dialog-shadow, var(--surface-elevation, var(--shadow-medium, var(--panel-shadow)))); }
+.app-dialog-panel[data-layout="custom"] { box-sizing: border-box; min-width: 0; max-width: 100%; min-height: 0; background: var(--dialog-panel-bg, var(--surface-secondary)); color: var(--text-primary); font: var(--font-weight-regular) var(--font-size)/normal var(--font-family-base); }
+.app-dialog-panel--compact { box-sizing: border-box; width: min(var(--dialog-compact-width), 100%); padding: var(--dialog-compact-padding, var(--space-9) var(--space-10) var(--space-8)); border-color: var(--dialog-panel-border, var(--surface-border, var(--border-color))); background: var(--dialog-panel-bg, var(--surface-secondary, var(--panel, var(--surface-elevated)))); font-family: var(--font-family-base); }
+.app-dialog-panel--compact-primary { background: var(--surface-primary, var(--dialog-panel-bg, var(--panel, var(--surface-elevated)))); }
+.app-dialog-panel--confirmation { width: min(var(--dialog-medium-width), 100%); }
+.app-dialog-header { display: flex; min-width: 0; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: var(--panel-padding); padding: var(--panel-padding) var(--dialog-padding-inline, var(--panel-padding)); border-bottom: var(--border-width) solid var(--surface-border, var(--border-color)); }
+.app-dialog-header h2 { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; font-size: var(--dialog-title-size, var(--font-size)); }
+.app-dialog-close { display: grid; width: var(--dialog-action-size, var(--surface-icon-button-size)); min-width: var(--dialog-action-size, var(--surface-icon-button-size)); height: var(--dialog-action-size, var(--surface-icon-button-size)); min-height: var(--dialog-action-size, var(--surface-icon-button-size)); place-items: center; padding: 0; border: var(--border-width) solid var(--surface-border, var(--border-color)); color: var(--text, var(--text-primary)); background: var(--panel-raised, var(--surface-elevated)); box-shadow: var(--control-shadow, none); font: var(--font-weight-bold) calc(var(--font-size) + 3 * var(--font-step))/1 var(--font-family-base); cursor: pointer; }
+.app-dialog-close:hover { color: var(--text, var(--text-primary)); background: var(--control-hover, var(--hover-background)); }
+.app-dialog-close:active { background: var(--control-pressed, var(--pressed-background)); transform: translateY(var(--press-offset)); }
+.app-dialog-content { min-height: 0; flex: 1 1 auto; }
+.app-dialog-content-viewport { padding: var(--panel-padding) var(--dialog-padding-inline, var(--panel-padding)); }
+.app-dialog-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--panel-padding); }
+.dialog-header-action-button,
+.dialog-close-button,
+.app-dialog-close,
+.app-dialog-actions :where(button) {
+  border-radius: var(--dialog-action-radius, var(--ui-control-radius));
+}
+.app-dialog-panel--confirmation .app-dialog-actions { position: static; justify-content: flex-end; margin-top: var(--space-8); padding: 0; border: 0; background: transparent; }
+
+.ui-dialog-origin, .app-dialog-overlay.ui-dialog-native-host, .app-dialog-backdrop.ui-dialog-native-host { display: contents; }
+dialog.ui-native-dialog {
+  box-sizing: border-box;
+  color: inherit;
+  max-width: calc(100% - 2 * var(--dialog-edge-gap));
+}
+dialog.ui-native-dialog:not(.app-dialog-panel--compact) { padding: 0; }
+dialog.ui-native-dialog:modal { position: fixed; inset: 0; margin: auto; }
+dialog.ui-native-dialog:not([open]) { display: none; }
+dialog.ui-native-dialog[open]:not(:modal) { position: relative; inset: auto; margin: 0; }
+dialog.ui-native-dialog::backdrop { background: var(--dialog-overlay-bg); }
+.ui-dialog-scroll { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.ui-dialog-scroll > .app-dialog-content-viewport { min-height: 0; overflow: auto; }
+dialog.ui-native-dialog.app-dialog-panel--compact { overflow: hidden; padding: 0; }
+.ui-prompt-viewport { min-height: 0; overflow: auto; padding: var(--dialog-compact-padding, var(--space-9) var(--space-10) var(--space-8)); }

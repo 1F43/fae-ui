@@ -1,0 +1,97 @@
+/** Sets control defaults values consumed by component styles for keyboard focus and hover feedback. */
+
+@layer ui-defaults {
+  :where(:root) { --yellow-color: #f6c744; }
+  :where(.light-theme) { --yellow-color: #a87500; }
+  :root, .light-theme {
+    --focus-ring: color-mix(in srgb, var(--border-color) 60%, transparent);
+  }
+}
+.favorite-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--favorite-button-size, var(--ui-control-height));
+  min-width: var(--favorite-button-size, var(--ui-control-height));
+  height: var(--favorite-button-size, var(--ui-control-height));
+  flex: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: var(--ui-cursor-pointer, pointer);
+  opacity: 1;
+}
+
+.favorite-toggle-reveal .favorite-toggle-button { opacity: 0; }
+.favorite-toggle-reveal:hover .favorite-toggle-button,
+.favorite-toggle-button:focus-visible,
+.favorite-toggle-button.is-favorite {
+  opacity: 1;
+}
+
+.favorite-toggle-button:focus-visible { outline: var(--focus-ring-width) dashed var(--ui-control-focus); outline-offset: var(--focus-ring-offset-small); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .favorite-toggle-button {
+    transition: opacity var(--motion-fast) var(--motion-easing);
+  }
+  .favorite-toggle-button > svg { transition: filter var(--motion-fast) var(--motion-easing); }
+}
+
+.favorite-toggle-button > .favorite-toggle-icon[viewBox] {
+  width: var(--icon-size-large);
+  max-width: var(--icon-size-large);
+  height: var(--icon-size-large);
+  flex: 0 0 var(--icon-size-large);
+  color: var(--text-secondary);
+}
+
+:is(.favorite-toggle-button, .ui-icon-button)[aria-pressed='true'] > .favorite-toggle-icon {
+  color: var(--favorite-selected-color, var(--yellow-color));
+  fill: currentColor;
+}
+
+.favorite-toggle-button:enabled:hover > .favorite-toggle-icon,
+.favorite-toggle-button:focus-visible > .favorite-toggle-icon {
+  filter: brightness(var(--hover-brightness));
+}
+.favorite-toggle-button:enabled:active > .favorite-toggle-icon { filter: brightness(var(--pressed-brightness)); }
+.favorite-toggle-button:disabled { cursor: not-allowed; opacity: var(--disabled-opacity); }
+
+@keyframes ui-favorite-pop {
+  45% { scale: var(--favorite-pop-scale); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.favorite-toggle-button, .ui-icon-button)[aria-pressed='true']:enabled > .favorite-toggle-icon {
+    animation: ui-favorite-pop var(--motion-slide) var(--motion-easing);
+  }
+}
+
+.app-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--dialog-overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--dialog-overlay-z-index);
+  padding: var(--space-10);
+}
+
+.app-dialog-title {
+  margin: 0 0 var(--space-5) 0;
+  color: var(--text-primary);
+  font-size: var(--dialog-title-size);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--title-tracking);
+}
+
+.app-dialog-message {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--dialog-message-size);
+  line-height: var(--line-height-body);
+}

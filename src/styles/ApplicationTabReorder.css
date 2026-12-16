@@ -1,0 +1,21 @@
+/** Controls motion, reduced motion, and surface appearance for application tab reorder. */
+
+.application-tab-control__tab[data-tab-reorder] {
+  touch-action: pan-y;
+  translate: var(--tab-drag-x, 0px) var(--tab-drag-y, 0px);
+}
+.application-tab-control[data-layout='stack'] .application-tab-control__tab[data-tab-reorder] { touch-action: pan-x; }
+.application-tab-control__tab[data-tab-dragging] { z-index: 3; }
+.application-tab-control__tab[data-tab-dragging]:not(.is-selected) { background-color: var(--surface-elevated); }
+.application-tab-control__tab[data-drop-target] {
+  outline: var(--border-width) solid var(--application-tab-drop-indicator, var(--border-color));
+  outline-offset: calc(-1 * var(--focus-ring-offset-small));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .application-tab-control__tab[data-tab-reorder]:not([data-tab-dragging]) {
+    transition: translate var(--motion-fast) var(--motion-easing),
+      --ui-interaction-tint var(--motion-fast) var(--motion-easing),
+      color var(--motion-slide) var(--motion-easing),
+      background-color var(--motion-slide) var(--motion-easing);
+  }
+}

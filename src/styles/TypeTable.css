@@ -1,0 +1,62 @@
+/** Controls overflow, layout, and text sizing for type table. */
+
+@import './TableHeader.css';
+
+.ui-type-table-frame {
+  box-sizing: border-box;
+  inline-size: 100%;
+  container-type: inline-size;
+  min-inline-size: 0;
+  overflow: clip;
+  border: var(--border-width) solid var(--type-table-border, var(--border-color));
+  border-radius: var(--corner-radius);
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font-size: var(--font-size);
+  line-height: var(--line-height-body);
+}
+
+.ui-type-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.ui-type-table thead { position: relative; }
+.ui-type-table .data-grid-table-header {
+  background: var(--type-table-header-surface, var(--surface-secondary));
+}
+.ui-type-table thead th { padding: 0; color: var(--type-table-header-text, var(--text-secondary)); }
+.ui-type-table thead th:first-child { inline-size: 27%; }
+.ui-type-table thead th:nth-child(2) { inline-size: 31%; }
+.ui-type-table tbody tr + tr { border-block-start: var(--border-width) solid var(--type-table-border, var(--border-color)); }
+.ui-type-table tbody :is(th, td) {
+  padding: var(--panel-padding);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.ui-type-table tbody [role="rowheader"] { font-weight: var(--font-weight-semibold); }
+.ui-type-table code { padding: 0; background: transparent; color: inherit; font: inherit; font-family: var(--font-family-mono); }
+.ui-type-table :is(td:nth-child(2), .ui-type-table__default, .ui-type-table__required, .ui-type-table__empty) {
+  color: var(--text-secondary);
+}
+.ui-type-table__required { font-weight: var(--font-weight-regular); }
+.ui-type-table__default { margin-block-start: var(--card-gap); }
+.ui-type-table .ui-type-table__default > code { color: var(--text-primary); }
+.ui-type-table__keyword { color: var(--code-keyword, var(--accent-color)); }
+.ui-type-table__string { color: var(--code-string, var(--success-color)); }
+.ui-type-table__symbol { color: var(--code-symbol, var(--warning-color)); }
+.ui-type-table__identifier { color: var(--info-color, var(--accent-color)); }
+
+@container (max-width: 34rem) {
+  .ui-type-table, .ui-type-table tbody { display: block; }
+  .ui-type-table thead {
+    position: absolute;
+    inline-size: var(--visually-hidden-size);
+    block-size: var(--visually-hidden-size);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ui-type-table tbody tr {
+    display: grid;
+    gap: var(--card-gap);
+    padding: var(--panel-padding);
+  }
+  .ui-type-table tbody :is(th, td) { padding: 0; }
+}

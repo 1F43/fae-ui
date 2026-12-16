@@ -1,0 +1,159 @@
+/** Controls selection feedback, motion, and reduced motion for interaction motion. */
+
+@import './DisclosureMotion.css';
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.ui-flyout, .symbol-selector-dropdown, .app-context-menu, .ui-toolbar-panel, .app-tooltip-content, .app-temporal-picker-popover, .app-color-picker-popover, .ui-navigation-menu__viewport) {
+    &[data-side='top'] { transform-origin: bottom center; }
+    &[data-side='bottom'] { transform-origin: top center; }
+    &[data-side='left'] { transform-origin: right center; }
+    &[data-side='right'] { transform-origin: left center; }
+  }
+
+  :is(
+    .app-square-add-button, .notification-toast-action, .notification-toast-close,
+    .toggle-switch, .ui-tag-chip :where(button), .ui-breadcrumb-link, .copyable-label
+  ) {
+    transition: scale var(--motion-fast) var(--motion-easing),
+      background-color var(--motion-fast) var(--motion-easing),
+      color var(--motion-fast) var(--motion-easing),
+      box-shadow var(--motion-fast) var(--motion-easing);
+  }
+
+  :is(
+    .app-square-add-button, .panel-button, .accent-button, .ui-standard-button, .app-toolbar-button,
+    .app-toolbar-toggle, .app-hamburger-button, .notification-toast-action, .app-surface-icon-button
+  ):active:enabled {
+    scale: var(--motion-press-scale);
+  }
+
+  .checkbox-visual {
+    transition: scale var(--motion-fast) var(--motion-easing),
+      background-color var(--motion-fast) var(--motion-easing),
+      border-color var(--motion-fast) var(--motion-easing),
+      color var(--motion-fast) var(--motion-easing);
+  }
+  .custom-checkbox-container:not(.disabled):active .checkbox-visual {
+    scale: var(--motion-press-scale, .995);
+  }
+  .checkbox-visual path { transition: opacity var(--motion-fast) var(--motion-easing); }
+  .checkbox-input:checked:not(:indeterminate) + .checkbox-visual [data-mark='check'],
+  .checkbox-input:indeterminate + .checkbox-visual [data-mark='mixed'] {
+    transition: stroke-dashoffset var(--motion-slide) var(--motion-easing), opacity var(--motion-fast) var(--motion-easing);
+  }
+
+  :is(.app-toggle-button, .ui-tool-flyout__action, .ui-multi-toggle > button)[aria-pressed] {
+    position: relative;
+    isolation: isolate;
+    --_toggle-background: var(--_toggle-surface);
+  }
+  :is(.app-toggle-button, .ui-tool-flyout__action, .ui-multi-toggle > button)[aria-pressed]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-color: var(--_toggle-fill);
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path var(--_state-time) var(--motion-easing);
+  }
+  :is(.app-toggle-button, .ui-tool-flyout__action, .ui-multi-toggle > button)[aria-pressed='true']::after {
+    clip-path: circle(71% at 50% 50%);
+  }
+  .ui-tool-flyout__action > .ui-check-mark {
+    transition: stroke-dashoffset var(--_state-time) var(--motion-easing), opacity var(--_state-time) var(--motion-easing);
+  }
+  .ui-tag-chip, .ui-progress-list__mark, .ui-progress-list > li::before, .ui-progress-list > li::after {
+    transition: color var(--motion-slide) var(--motion-easing),
+      border-color var(--motion-slide) var(--motion-easing), background-color var(--motion-slide) var(--motion-easing);
+  }
+  .ui-progress-list__mark .ui-check-mark > path {
+    stroke-dasharray: 1;
+    animation: ui-draw-check var(--motion-slide) var(--motion-easing) backwards;
+  }
+  .ui-navigation-rail:not(.is-compact) .nav-label,
+  .ui-navigation-rail.is-compact .nav-icon {
+    animation: ui-selection-enter var(--motion-slide) var(--motion-easing) backwards;
+  }
+  :is(.ui-flyout, .app-context-menu, .ui-toolbar-panel, .symbol-selector-dropdown:not([data-inline]), .app-temporal-picker-popover,
+    .app-color-picker-popover, .app-tooltip-content, .application-tab-control__popup,
+    .application-tab-control__popup-slot > *, .ui-navigation-menu__viewport, .ui-menu:popover-open) {
+    animation: ui-popup-expand var(--motion-enter) var(--motion-easing) backwards;
+  }
+  .ui-flyout[data-exiting],
+  .app-context-menu[data-exiting],
+  .symbol-selector-dropdown.ui-preview-popover[data-preview-exiting] { animation: ui-popup-collapse var(--motion-fast) var(--motion-easing) both; }
+
+  :is(.app-dialog-panel, .ui-image-preview):is([open], [data-layout="custom"]):not([data-motion-disabled]) {
+    animation: ui-dialog-enter var(--motion-slide) var(--motion-easing) backwards;
+  }
+  :is(.app-dialog-panel, .ui-image-preview):is([open], [data-layout="custom"])[data-exiting]:not([data-motion-disabled]) {
+    animation: ui-dialog-exit var(--motion-enter) var(--motion-easing) both;
+    pointer-events: none;
+  }
+  .app-dialog-panel[open][data-sheet]:not([data-sheet='center'], [data-motion-disabled]) {
+    animation-name: ui-sheet-enter;
+    transition: translate var(--motion-fast) var(--motion-easing), block-size var(--motion-slide) var(--motion-easing),
+      inline-size var(--motion-slide) var(--motion-easing);
+  }
+  .app-dialog-panel[open][data-sheet][data-dragging]:not([data-motion-disabled]) { transition: none; }
+  .app-dialog-panel[open][data-sheet][data-exiting]:not([data-sheet='center'], [data-motion-disabled]) {
+    animation-name: ui-dialog-exit-sheet;
+  }
+  :is(.app-dialog-panel, .ui-image-preview):is([open], [data-layout="custom"]):not([data-motion-disabled])::backdrop,
+  :is(.app-dialog-overlay, .app-dialog-backdrop):not(.ui-dialog-native-host):has(> :is(.app-dialog-panel, .ui-image-preview):is([open], [data-layout="custom"]):not([data-motion-disabled])) {
+    animation: ui-backdrop-enter var(--motion-enter) var(--motion-easing) both;
+  }
+  :is(.app-dialog-panel, .ui-image-preview):is([open], [data-layout="custom"])[data-exiting]:not([data-motion-disabled])::backdrop,
+  :is(.app-dialog-overlay, .app-dialog-backdrop):not(.ui-dialog-native-host):has(> :is(.app-dialog-panel, .ui-image-preview):is([open], [data-layout="custom"])[data-exiting]:not([data-motion-disabled])) {
+    animation-name: ui-backdrop-exit;
+  }
+
+  :where(.notification-toast) {
+    animation: ui-enter var(--motion-enter) var(--motion-easing) both;
+  }
+}
+
+[data-navigation-panel][hidden] { display: none !important; }
+[data-tab-sliding] {
+  position: relative;
+  overflow: clip;
+}
+[data-tab-sliding] > [data-tab-leaving] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.ui-tab-selector__panels > [data-tab-leaving] { inset-block: var(--card-gap); }
+
+@keyframes ui-selection-enter {
+  from { opacity: 0; scale: .94; }
+}
+@keyframes ui-draw-check { from { stroke-dashoffset: 1; } }
+@keyframes ui-popup-expand {
+  from { opacity: 0; scale: .96; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes ui-popup-collapse {
+  to { opacity: 0; scale: .97; }
+}
+@keyframes ui-dialog-enter {
+  from { opacity: 0; scale: .95; translate: 0 var(--card-gap); }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes ui-dialog-exit {
+  from { opacity: 1; scale: 1; translate: 0 0; }
+  to { opacity: 0; scale: .97; translate: 0 var(--card-gap); }
+}
+@keyframes ui-sheet-enter {
+  from { translate: var(--_sheet-x) var(--_sheet-y); }
+  to { translate: 0 0; }
+}
+@keyframes ui-dialog-exit-sheet {
+  from { translate: 0 0; }
+  to { translate: var(--_sheet-x) var(--_sheet-y); }
+}
+@keyframes ui-backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-backdrop-exit { from { opacity: 1; } to { opacity: 0; } }
