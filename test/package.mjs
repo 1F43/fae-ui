@@ -18,7 +18,8 @@ const npm = (cwd, ...args) =>
     env: { ...process.env, npm_config_cache: path.join(cache, 'npm') },
   });
 try {
-  const [pkg] = JSON.parse(npm(root, 'pack', '--ignore-scripts', '--json', '--pack-destination', consumer));
+  const packed = JSON.parse(npm(root, 'pack', '--ignore-scripts', '--json', '--pack-destination', consumer));
+  const pkg = Array.isArray(packed) ? packed[0] : packed['@fae-suite/ui'];
   assert.ok(pkg.files.every((file) =>
     /^(?:dist\/|styles\/|package\.json$|README\.md$|LICENSE$|NOTICE$|logo\.svg$)/.test(file.path),
   ));
