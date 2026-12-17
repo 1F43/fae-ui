@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | `npm install @fae-suite/ui` | `pnpm add @fae-suite/ui` | `yarn add @fae-suite/ui` | `bun add @fae-suite/ui` |
 
-[Component manual](https://github.com/1F43/fae-suite-showcase/blob/main/ui/docs/index.md) · [Showcase](https://github.com/1F43/fae-suite-showcase/blob/main/README.md)
+[Component manual](https://1f43.github.io/fae-suite-showcase/ui/) · [Showcase](https://1f43.github.io/fae-suite-showcase/products/ui/)
 
 ## Toggle a favorite
 
