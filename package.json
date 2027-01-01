@@ -1,6 +1,6 @@
 {
   "name": "@fae-suite/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/1F43/fae-ui.git"
@@ -304,7 +304,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --max-warnings=0",
     "test": "vitest run",
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/sync-packages.mjs && node scripts/build.mjs",
     "prepack": "npm run build",
     "test:angular": "npm run build && node test/angular.mjs",
     "check:package": "npm run build && node test/package.mjs",
